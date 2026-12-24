@@ -1,0 +1,622 @@
+{
+  "subject": "Aprendizagem Profunda e por Reforço",
+  "code": "APR",
+  "topics": [
+    {
+      "name": "Fundamentos, dados e pipeline",
+      "source": "APR00–APR01; T1.IntroductionML; P1_Pipeline",
+      "questions": [
+        [
+          "Numa tarefa supervisionada, o que contém o conjunto de treino?",
+          "Exemplos com entradas e respetivos alvos",
+          "Apenas entradas sem etiquetas",
+          "Apenas recompensas de um agente",
+          "Na aprendizagem supervisionada o modelo ajusta-se a pares entrada–alvo."
+        ],
+        [
+          "Qual é a ordem correta para evitar fuga de informação ao normalizar dados?",
+          "Dividir os dados, ajustar a transformação no treino e aplicá-la aos restantes conjuntos",
+          "Normalizar todos os dados e só depois dividir",
+          "Ajustar a transformação separadamente no teste",
+          "As estatísticas da transformação devem ser estimadas apenas com o treino."
+        ],
+        [
+          "Num problema de classificação binária, o que representa um falso negativo?",
+          "Um exemplo positivo previsto como negativo",
+          "Um exemplo negativo previsto como positivo",
+          "Um exemplo positivo previsto como positivo",
+          "Um falso negativo é um positivo real que o modelo não detetou."
+        ],
+        [
+          "Se TP=18 e FN=2, qual é a sensibilidade?",
+          "0,90",
+          "0,80",
+          "0,20",
+          "Sensibilidade = TP/(TP+FN) = 18/20 = 0,90."
+        ],
+        [
+          "Se TN=72 e FP=8, qual é a especificidade?",
+          "0,90",
+          "0,80",
+          "0,10",
+          "Especificidade = TN/(TN+FP) = 72/80 = 0,90."
+        ],
+        [
+          "Porque pode a accuracy ser enganadora num conjunto muito desequilibrado?",
+          "Prever sempre a classe maioritária pode dar accuracy alta sem detetar a minoria",
+          "A accuracy deixa de ser calculável",
+          "A matriz de confusão fica sempre vazia",
+          "É preciso olhar também para sensibilidade, especificidade, precisão e F1."
+        ],
+        [
+          "Qual é a função do conjunto de validação?",
+          "Escolher hiperparâmetros e acompanhar o treino",
+          "Avaliar uma única vez o modelo final",
+          "Atualizar diretamente os pesos em cada batch",
+          "O teste deve ficar reservado para a avaliação final; a validação orienta escolhas durante o desenvolvimento."
+        ],
+        [
+          "Uma amostra tem valor 15, mínimo 5 e máximo 25 no treino. Qual é o valor min-max?",
+          "0,5",
+          "0,25",
+          "0,75",
+          "(15−5)/(25−5)=10/20=0,5."
+        ],
+        [
+          "Qual é a distinção correta entre uma Series e um DataFrame em Pandas?",
+          "Series é unidimensional; DataFrame é uma tabela de colunas",
+          "Series é sempre bidimensional; DataFrame é um escalar",
+          "Ambos exigem apenas valores numéricos homogéneos",
+          "Uma Series tem uma dimensão e índice; um DataFrame organiza colunas que podem ter tipos distintos."
+        ],
+        [
+          "Quando o treino tem erro baixo e o teste erro alto, qual é a interpretação mais provável?",
+          "Overfitting",
+          "Underfitting",
+          "Convergência garantida",
+          "O modelo ajustou-se demasiado aos dados de treino e generaliza mal."
+        ]
+      ]
+    },
+    {
+      "name": "RNN, LSTM e ECG",
+      "source": "APR06; T3b_RNN_LSTM; P3_ECG_MLN_CNN_LSTM",
+      "questions": [
+        [
+          "O que transporta o estado escondido h_t de uma RNN?",
+          "Um resumo da sequência observada até ao instante t",
+          "A matriz de confusão do teste",
+          "Apenas o valor da entrada no primeiro instante",
+          "A recorrência combina a entrada atual com o estado anterior."
+        ],
+        [
+          "O que significa partilhar pesos ao longo do tempo numa RNN?",
+          "Usar as mesmas matrizes de parâmetros em diferentes instantes",
+          "Reinicializar pesos aleatórios em cada instante",
+          "Usar uma rede distinta para cada comprimento de sequência",
+          "A mesma transformação recorrente é aplicada a cada passo temporal."
+        ],
+        [
+          "Qual é o papel da gate forget numa LSTM?",
+          "Controlar quanto do estado de célula anterior é preservado",
+          "Escolher a classe final por softmax",
+          "Gerar diretamente o próximo token do vocabulário",
+          "A gate forget multiplica o estado c anterior antes da atualização."
+        ],
+        [
+          "Com c anterior=0,4, forget=0,5, input=0,8 e candidato=0,25, qual é o novo c?",
+          "0,4",
+          "0,2",
+          "0,65",
+          "c=0,5×0,4+0,8×0,25=0,4."
+        ],
+        [
+          "Porque é que LSTM ajuda face a uma RNN simples em dependências longas?",
+          "O estado de célula e as gates facilitam preservar informação útil",
+          "Elimina completamente o problema de gradientes",
+          "Dispensa todos os pesos recorrentes",
+          "A estrutura da célula oferece um caminho de informação mais controlado, embora não elimine todas as dificuldades."
+        ],
+        [
+          "O que faz Backpropagation Through Time?",
+          "Propaga gradientes pelos passos temporais de uma rede recorrente",
+          "Divide os dados em treino e teste",
+          "Substitui a função de ativação por hardlim",
+          "Ao desenrolar a RNN, o gradiente atravessa as dependências entre instantes."
+        ],
+        [
+          "Um ECG de 30 segundos amostrado a 300 Hz contém quantas amostras?",
+          "9000",
+          "300",
+          "30 000",
+          "Número de amostras = frequência de amostragem × duração = 300×30=9000."
+        ],
+        [
+          "Dois picos R separados por 300 amostras a 300 Hz indicam que intervalo RR?",
+          "1 segundo",
+          "0,1 segundo",
+          "300 segundos",
+          "RR=300 amostras/300 amostras por segundo=1 segundo."
+        ],
+        [
+          "Qual é a forma típica da entrada de uma LSTM em batch?",
+          "(amostras, passos temporais, features)",
+          "(classes, canais, labels)",
+          "(features, epochs, métricas)",
+          "Cada exemplo contém uma sequência de vetores de features."
+        ],
+        [
+          "Porque se deve dividir ECG por registo ou paciente antes de criar janelas?",
+          "Para impedir que janelas do mesmo sinal contaminem treino e teste",
+          "Para aumentar artificialmente a accuracy",
+          "Para eliminar a necessidade de normalização",
+          "Janelas vizinhas são correlacionadas; a separação por registo/paciente reduz fuga de informação."
+        ],
+        [
+          "Que simplificação caracteriza uma GRU face a uma LSTM?",
+          "Usa gates update/reset sem estado de célula separado",
+          "Não tem parâmetros recorrentes",
+          "Exige sempre uma sequência de comprimento fixo 1",
+          "A GRU combina mecanismos de memória com menos gates e sem c_t separado como na LSTM."
+        ]
+      ]
+    },
+    {
+      "name": "Perceptron",
+      "source": "APR02; T2a.Perceptron; P2a_Perceptron",
+      "questions": [
+        [
+          "Que fronteira de decisão representa um perceptron de camada única em duas dimensões?",
+          "Uma reta",
+          "Uma circunferência arbitrária",
+          "Uma superfície necessariamente cúbica",
+          "A equação w1·x1+w2·x2+b=0 define uma reta no plano."
+        ],
+        [
+          "Qual destes problemas não pode ser resolvido por um único perceptron linear?",
+          "XOR",
+          "AND",
+          "OR",
+          "XOR não é linearmente separável; uma única fronteira linear não separa as classes."
+        ],
+        [
+          "No perceptron com hardlim, qual é a saída quando w·x+b=0?",
+          "1, pela convenção usada nos materiais",
+          "0, sempre",
+          "Uma probabilidade de 0,5",
+          "A função hardlim definida nos materiais devolve 1 para entrada não negativa."
+        ],
+        [
+          "Com x=(1,0), w=(0,2; −0,4), b=−0,3 e alvo 1, qual é a previsão inicial?",
+          "0",
+          "1",
+          "−0,1",
+          "A soma é 0,2−0,3=−0,1; hardlim devolve 0."
+        ],
+        [
+          "Para erro e=t−y, qual é a regra online de atualização dos pesos?",
+          "w novo = w + η·e·x",
+          "w novo = w − η·e·x",
+          "w novo = w + e, independentemente de x",
+          "A correção da regra clássica do perceptron é proporcional ao erro, à entrada e à taxa de aprendizagem."
+        ],
+        [
+          "No exemplo x=(1,0), w=(0,2; −0,4), b=−0,3, alvo 1 e η=0,5, qual fica o novo bias?",
+          "0,2",
+          "−0,8",
+          "−0,3",
+          "A previsão era 0, logo e=1; b novo = −0,3 + 0,5 = 0,2."
+        ],
+        [
+          "O que faz o bias de um neurónio linear?",
+          "Desloca a fronteira de decisão",
+          "Substitui todos os pesos",
+          "Normaliza as entradas entre 0 e 1",
+          "O bias altera o termo constante da soma ponderada e desloca a fronteira."
+        ],
+        [
+          "O que significa uma época de treino?",
+          "Uma passagem por todos os exemplos de treino",
+          "Uma única atualização de um peso",
+          "Uma avaliação final no teste",
+          "Uma época cobre o conjunto de treino; pode conter muitas atualizações."
+        ],
+        [
+          "Se os dados não forem linearmente separáveis, o que pode acontecer à regra clássica do perceptron?",
+          "Pode oscilar sem chegar a erro zero",
+          "Converge sempre em uma época",
+          "Passa automaticamente a usar uma fronteira não linear",
+          "A garantia de convergência depende de separabilidade e das condições da regra."
+        ],
+        [
+          "Porque é que uma saída hardlim não deve ser interpretada como probabilidade calibrada?",
+          "Só devolve uma classe discreta após um limiar",
+          "Porque o bias é sempre zero",
+          "Porque os pesos não são aprendidos",
+          "O hardlim informa a classe prevista, sem quantificar confiança probabilística."
+        ]
+      ]
+    },
+    {
+      "name": "MLP e backpropagation",
+      "source": "APR03; T2b.MLNN; P2b_MLNN",
+      "questions": [
+        [
+          "Porque precisa uma MLP de ativações não lineares nas camadas escondidas?",
+          "Sem elas, a composição de camadas lineares continua linear",
+          "Porque a função de perda deixa de existir",
+          "Porque o número de pesos seria sempre zero",
+          "Várias transformações lineares consecutivas equivalem a uma transformação linear."
+        ],
+        [
+          "Qual é o papel da propagação para a frente?",
+          "Calcular ativações e previsões a partir das entradas",
+          "Atualizar diretamente os pesos sem calcular a saída",
+          "Separar treino e teste",
+          "O forward aplica pesos, biases e ativações até produzir a previsão."
+        ],
+        [
+          "Que regra matemática sustenta a propagação do gradiente pelas camadas?",
+          "Regra da cadeia",
+          "Regra de Bayes",
+          "Lei dos grandes números",
+          "Backpropagation deriva a loss relativamente aos parâmetros através das composições de funções."
+        ],
+        [
+          "Qual é a derivada da sigmoid expressa pela sua saída s?",
+          "s(1−s)",
+          "1−s²",
+          "1 para qualquer entrada positiva",
+          "Se s=σ(z), então σ'(z)=σ(z)(1−σ(z))."
+        ],
+        [
+          "Porque pode a sigmoid provocar gradientes muito pequenos?",
+          "Satura nas caudas e a derivada aproxima-se de zero",
+          "A derivada cresce sem limite nas caudas",
+          "A sigmoid não tem derivada",
+          "Quando a ativação está perto de 0 ou 1, s(1−s) é pequeno."
+        ],
+        [
+          "Qual é uma escolha comum para a camada de saída de uma regressão?",
+          "Saída linear",
+          "Softmax obrigatória",
+          "Hardlim obrigatório",
+          "Uma saída linear permite prever valores contínuos sem os limitar a classes."
+        ],
+        [
+          "Qual é uma combinação apropriada para classificação binária?",
+          "Sigmoid na saída e binary cross-entropy",
+          "Saída linear e BLEU",
+          "Hardlim e erro de Bellman",
+          "A sigmoid representa um score em (0,1) e BCE mede a perda binária."
+        ],
+        [
+          "Qual dos seguintes é um hiperparâmetro, e não um parâmetro aprendido?",
+          "Taxa de aprendizagem",
+          "Peso de uma ligação",
+          "Bias de um neurónio",
+          "A taxa de aprendizagem é definida para o processo de treino; pesos e biases são ajustados."
+        ],
+        [
+          "Se a loss for (t−y)² em vez de (t−y)²/2, que diferença surge no gradiente?",
+          "Aparece um fator 2",
+          "O gradiente fica sempre nulo",
+          "O sinal inverte-se necessariamente",
+          "A derivada do quadrado traz o fator 2; dividi-lo por 2 na loss cancela-o."
+        ],
+        [
+          "O que distingue uma rede feedforward de uma RNN?",
+          "A feedforward não mantém estado temporal recorrente",
+          "A feedforward usa sempre apenas uma camada",
+          "A RNN não tem parâmetros aprendidos",
+          "Numa feedforward o sinal flui da entrada para a saída sem reutilizar estado entre passos temporais."
+        ]
+      ]
+    },
+    {
+      "name": "Otimização e regularização",
+      "source": "APR04; T3a.DeepModels; P3_DeepModels",
+      "questions": [
+        [
+          "Com L(w)=(w−3)², w=1 e η=0,1, qual é o próximo w por gradient descent?",
+          "1,4",
+          "0,6",
+          "3,0",
+          "O gradiente em w=1 é −4; w novo=1−0,1·(−4)=1,4."
+        ],
+        [
+          "O que combina o otimizador Adam?",
+          "Primeiro momento dos gradientes e escala adaptativa baseada no segundo momento",
+          "Apenas seleção aleatória de exemplos",
+          "Apenas normalização min-max das entradas",
+          "Adam usa estimativas de média e quadrado dos gradientes, com correção de bias."
+        ],
+        [
+          "Qual é o objetivo do momentum?",
+          "Suavizar oscilações usando histórico de gradientes",
+          "Eliminar a necessidade de calcular gradientes",
+          "Aumentar o número de classes",
+          "O momento acumula informação de passos anteriores, estabilizando o percurso."
+        ],
+        [
+          "Uma taxa de aprendizagem demasiado alta pode causar o quê?",
+          "Divergência ou oscilações",
+          "Convergência garantida mais rápida",
+          "Gradientes sempre iguais a zero",
+          "Passos grandes podem ultrapassar repetidamente a região de mínimo."
+        ],
+        [
+          "Qual é um efeito típico da regularização L1?",
+          "Favorecer pesos esparsos",
+          "Duplicar sempre os parâmetros",
+          "Obrigar a loss de treino a zero",
+          "A penalização pelo valor absoluto pode levar alguns pesos exatamente a zero."
+        ],
+        [
+          "Qual é um efeito típico da regularização L2?",
+          "Penalizar pesos grandes",
+          "Eliminar a necessidade de validação",
+          "Converter automaticamente uma CNN numa RNN",
+          "A penalização quadrática desencoraja magnitudes elevadas dos pesos."
+        ],
+        [
+          "Em que fase se aplica dropout numa rede comum?",
+          "Durante o treino",
+          "Só na avaliação final",
+          "Apenas antes de dividir os dados",
+          "O dropout desativa unidades aleatoriamente no treino; na inferência usa-se a rede completa com a escala apropriada."
+        ],
+        [
+          "Que conjunto deve orientar early stopping?",
+          "Validação",
+          "Teste final",
+          "Dados futuros ainda não recolhidos",
+          "O early stopping acompanha a loss de validação sem usar o teste para tomar decisões."
+        ],
+        [
+          "O que caracteriza um gradiente que desaparece?",
+          "Camadas iniciais recebem derivadas quase nulas",
+          "Todas as derivadas crescem sem limite",
+          "A loss é sempre negativa",
+          "Multiplicações sucessivas por derivadas pequenas reduzem o sinal de aprendizagem."
+        ],
+        [
+          "Uma camada Dense com 3 entradas e 4 neurónios, com bias, tem quantos parâmetros?",
+          "16",
+          "12",
+          "7",
+          "São 3×4=12 pesos e 4 biases, total 16."
+        ]
+      ]
+    },
+    {
+      "name": "Redes convolucionais",
+      "source": "APR05; T3a.DeepModels; P3_ECG_MLN_CNN_LSTM",
+      "questions": [
+        [
+          "O que significa partilha de pesos numa CNN?",
+          "O mesmo filtro é aplicado em várias posições da entrada",
+          "Cada posição recebe um filtro totalmente independente",
+          "O filtro é copiado para a camada de saída sem treino",
+          "A partilha permite detetar o mesmo padrão local em posições diferentes com menos parâmetros."
+        ],
+        [
+          "Uma entrada 6×6 com kernel 3×3, sem padding e stride 1, produz que dimensão espacial?",
+          "4×4",
+          "6×6",
+          "3×3",
+          "Por eixo: floor((6−3)/1)+1=4."
+        ],
+        [
+          "Uma entrada 28×28 com kernel 3×3, sem padding e stride 2, produz que dimensão espacial?",
+          "13×13",
+          "14×14",
+          "26×26",
+          "Por eixo: floor((28−3)/2)+1=13."
+        ],
+        [
+          "Uma convolução 3×3 com 1 canal de entrada, 8 filtros e bias tem quantos parâmetros?",
+          "80",
+          "72",
+          "8",
+          "Cada filtro tem 3×3×1 pesos e 1 bias; (9+1)×8=80."
+        ],
+        [
+          "Qual é o papel de max pooling 2×2 com stride 2?",
+          "Reduzir dimensões espaciais escolhendo o máximo de cada janela",
+          "Aprender 4 novos filtros por janela",
+          "Garantir invariância a qualquer rotação",
+          "Pooling resume cada janela; a versão max usa o maior valor e não tem pesos treináveis comuns."
+        ],
+        [
+          "O que muda quando se aumenta o stride da convolução, mantendo os restantes parâmetros?",
+          "O mapa de saída tende a ficar menor",
+          "O número de canais de entrada aumenta",
+          "O kernel deixa de ser treinável",
+          "Um deslocamento maior visita menos posições espaciais."
+        ],
+        [
+          "Qual é uma vantagem do Global Average Pooling face a Flatten seguido de uma camada Dense grande?",
+          "Pode reduzir muito o número de parâmetros",
+          "Preserva todas as posições como valores separados",
+          "Aumenta sempre a resolução espacial",
+          "Resume cada canal num valor, evitando ligar todas as posições a uma camada Dense extensa."
+        ],
+        [
+          "Que tipo de convolução é natural para um sinal ECG como série temporal?",
+          "Conv1D",
+          "Conv3D obrigatória",
+          "Apenas Conv2D em imagens RGB",
+          "O ECG é um sinal temporal; filtros 1D procuram padrões locais ao longo do tempo."
+        ],
+        [
+          "Na maioria das bibliotecas de CNN, que operação corresponde ao cálculo chamado convolução?",
+          "Correlação cruzada sem inverter o kernel",
+          "Produto matricial sem janela local",
+          "Inversão temporal obrigatória do sinal",
+          "As implementações usuais aplicam o kernel diretamente à janela, sem a inversão da convolução matemática estrita."
+        ],
+        [
+          "O que representa um feature map?",
+          "A resposta espacial ou temporal de um filtro",
+          "A lista de labels do treino",
+          "A matriz de confusão",
+          "Cada filtro produz um mapa de ativações que indica onde detetou o padrão aprendido."
+        ]
+      ]
+    },
+    {
+      "name": "NumPy, Pandas e avaliação",
+      "source": "APR00–APR01; P0a_numPy; P0b_Pandas; P1_Pipeline",
+      "questions": [
+        [
+          "O que caracteriza um array NumPy comum?",
+          "Elementos de tipo homogéneo organizados por dimensões",
+          "Colunas heterogéneas com índice textual obrigatório",
+          "Apenas strings sem forma definida",
+          "NumPy usa arrays numéricos de tipo uniforme e forma explícita."
+        ],
+        [
+          "Qual é o resultado de multiplicar uma matriz (5,3) por uma matriz (3,2)?",
+          "Uma matriz (5,2)",
+          "Uma matriz (3,3)",
+          "Uma matriz (5,3,2)",
+          "As dimensões internas 3 coincidem e a saída retém as dimensões externas 5 e 2."
+        ],
+        [
+          "Em Pandas, qual é a diferença entre loc e iloc?",
+          "loc usa rótulos; iloc usa posições inteiras",
+          "loc usa apenas posições; iloc apenas rótulos",
+          "Ambos servem só para converter texto em números",
+          "Os dois indexadores distinguem a seleção por nomes de índice da seleção por posição."
+        ],
+        [
+          "O que significa broadcasting em NumPy?",
+          "Aplicar operações entre arrays com formas compatíveis por expansão implícita de eixos",
+          "Copiar sempre o array para todos os discos",
+          "Converter obrigatoriamente cada array num DataFrame",
+          "Uma dimensão de tamanho 1 pode ser expandida logicamente para combinar formas."
+        ],
+        [
+          "Que estatística é preferível para imputar uma variável com outliers fortes?",
+          "Mediana calculada no treino",
+          "Máximo calculado no teste",
+          "Média conjunta de treino e teste",
+          "A mediana é robusta a extremos e deve ser estimada só no treino."
+        ],
+        [
+          "Se TP=30 e FP=10, qual é a precisão positiva?",
+          "0,75",
+          "0,50",
+          "0,90",
+          "Precision=TP/(TP+FP)=30/40=0,75."
+        ],
+        [
+          "Se TP=30, FP=10 e FN=10, qual é o F1?",
+          "0,75",
+          "0,60",
+          "0,90",
+          "F1=2TP/(2TP+FP+FN)=60/80=0,75."
+        ],
+        [
+          "Porque é útil uma divisão estratificada num problema de classes desequilibradas?",
+          "Preserva aproximadamente a proporção de classes nos conjuntos",
+          "Garante que teste e treino contêm os mesmos registos",
+          "Substitui a função de perda",
+          "A estratificação ajuda a comparar conjuntos com distribuição de classes semelhante."
+        ],
+        [
+          "O que tende a acontecer ao reduzir o limiar para prever a classe positiva?",
+          "A sensibilidade pode subir e os falsos positivos também",
+          "Todos os falsos positivos desaparecem",
+          "A especificidade sobe obrigatoriamente",
+          "Um limiar menor classifica mais exemplos como positivos, alterando o compromisso entre sensibilidade e especificidade."
+        ],
+        [
+          "Qual destes exemplos é regressão, em vez de classificação?",
+          "Prever uma temperatura contínua",
+          "Prever se um ECG é normal ou AF",
+          "Prever uma de três categorias discretas",
+          "Regressão estima um valor contínuo; classificação escolhe classes."
+        ]
+      ]
+    },
+    {
+      "name": "Modelos profundos e transferência",
+      "source": "APR04–APR06; T3a.DeepModels; P3_DeepModels",
+      "questions": [
+        [
+          "O que aprende um autoencoder profundo?",
+          "Uma representação latente que permite reconstruir a entrada",
+          "Apenas a etiqueta de cada amostra supervisionada",
+          "Uma política ε-greedy",
+          "O encoder comprime e o decoder reconstrói; o erro de reconstrução orienta o treino."
+        ],
+        [
+          "Como se pode usar um autoencoder para detetar anomalias?",
+          "Procurar entradas com erro de reconstrução elevado",
+          "Escolher sempre a classe mais frequente",
+          "Medir apenas a dimensão do batch",
+          "Exemplos pouco semelhantes ao padrão aprendido podem ser reconstruídos pior."
+        ],
+        [
+          "O que significa transfer learning?",
+          "Reutilizar pesos de um modelo pré-treinado numa nova tarefa",
+          "Treinar todos os modelos do zero com pesos iguais",
+          "Transferir exemplos do teste para o treino",
+          "A representação aprendida anteriormente serve como ponto de partida."
+        ],
+        [
+          "Qual é a diferença entre usar um extrator congelado e fazer fine-tuning?",
+          "No fine-tuning atualizam-se algumas camadas pré-treinadas",
+          "No extrator congelado atualizam-se sempre todas as camadas",
+          "Ambos exigem eliminar a camada de saída",
+          "Um extrator congelado mantém os pesos base; fine-tuning adapta parte deles."
+        ],
+        [
+          "O que faz batch normalization durante o treino?",
+          "Normaliza ativações de um batch e aplica escala/deslocamento aprendidos",
+          "Substitui a divisão treino/teste",
+          "Escolhe o próximo token por top-p",
+          "A camada usa estatísticas do batch no treino e parâmetros aprendidos para reescalar."
+        ],
+        [
+          "Porque leaky ReLU pode ajudar face a ReLU comum?",
+          "Mantém uma pequena inclinação para entradas negativas",
+          "Limita todas as saídas exatamente a zero",
+          "Elimina a necessidade de backpropagation",
+          "Uma inclinação negativa pequena reduz o risco de unidades permanentemente inativas."
+        ],
+        [
+          "Qual é uma prática correta de data augmentation?",
+          "Criar variações de treino que preservem o significado do label",
+          "Alterar aleatoriamente os labels",
+          "Aplicar transformações usando o conjunto de teste para treinar",
+          "As variações devem respeitar a tarefa e não contaminar a avaliação."
+        ],
+        [
+          "Que técnica pode ajudar perante gradientes explosivos em redes profundas ou recorrentes?",
+          "Gradient clipping",
+          "Retirar todos os biases",
+          "Aumentar sem limite a taxa de aprendizagem",
+          "Limitar a norma dos gradientes evita atualizações com magnitudes excessivas."
+        ],
+        [
+          "O que distingue parâmetros de hiperparâmetros?",
+          "Pesos e biases são aprendidos; arquitetura e taxa de aprendizagem são escolhidas",
+          "Ambos são sempre atualizados por backpropagation",
+          "Hiperparâmetros são apenas métricas do teste",
+          "Parâmetros pertencem ao modelo treinado; hiperparâmetros controlam a sua configuração e treino."
+        ],
+        [
+          "Se erro de treino e validação são ambos altos, qual é uma hipótese plausível?",
+          "Underfitting",
+          "Overfitting inequívoco",
+          "Data leakage obrigatória",
+          "Desempenho fraco nos dois conjuntos pode indicar capacidade insuficiente ou treino inadequado."
+        ]
+      ]
+    }
+  ],
+  "scope": "Semanas 1 a 5 — fora da segunda frequência"
+}

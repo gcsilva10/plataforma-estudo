@@ -3,294 +3,777 @@
   "code": "APR",
   "topics": [
     {
-      "name": "Fundamentos, dados e pipeline",
-      "source": "APR00–APR01; T1.IntroductionML; P1_Pipeline",
-      "questions": [
-        ["Numa tarefa supervisionada, o que contém o conjunto de treino?", "Exemplos com entradas e respetivos alvos", "Apenas entradas sem etiquetas", "Apenas recompensas de um agente", "Na aprendizagem supervisionada o modelo ajusta-se a pares entrada–alvo."],
-        ["Qual é a ordem correta para evitar fuga de informação ao normalizar dados?", "Dividir os dados, ajustar a transformação no treino e aplicá-la aos restantes conjuntos", "Normalizar todos os dados e só depois dividir", "Ajustar a transformação separadamente no teste", "As estatísticas da transformação devem ser estimadas apenas com o treino."],
-        ["Num problema de classificação binária, o que representa um falso negativo?", "Um exemplo positivo previsto como negativo", "Um exemplo negativo previsto como positivo", "Um exemplo positivo previsto como positivo", "Um falso negativo é um positivo real que o modelo não detetou."],
-        ["Se TP=18 e FN=2, qual é a sensibilidade?", "0,90", "0,80", "0,20", "Sensibilidade = TP/(TP+FN) = 18/20 = 0,90."],
-        ["Se TN=72 e FP=8, qual é a especificidade?", "0,90", "0,80", "0,10", "Especificidade = TN/(TN+FP) = 72/80 = 0,90."],
-        ["Porque pode a accuracy ser enganadora num conjunto muito desequilibrado?", "Prever sempre a classe maioritária pode dar accuracy alta sem detetar a minoria", "A accuracy deixa de ser calculável", "A matriz de confusão fica sempre vazia", "É preciso olhar também para sensibilidade, especificidade, precisão e F1."],
-        ["Qual é a função do conjunto de validação?", "Escolher hiperparâmetros e acompanhar o treino", "Avaliar uma única vez o modelo final", "Atualizar diretamente os pesos em cada batch", "O teste deve ficar reservado para a avaliação final; a validação orienta escolhas durante o desenvolvimento."],
-        ["Uma amostra tem valor 15, mínimo 5 e máximo 25 no treino. Qual é o valor min-max?", "0,5", "0,25", "0,75", "(15−5)/(25−5)=10/20=0,5."],
-        ["Qual é a distinção correta entre uma Series e um DataFrame em Pandas?", "Series é unidimensional; DataFrame é uma tabela de colunas", "Series é sempre bidimensional; DataFrame é um escalar", "Ambos exigem apenas valores numéricos homogéneos", "Uma Series tem uma dimensão e índice; um DataFrame organiza colunas que podem ter tipos distintos."],
-        ["Quando o treino tem erro baixo e o teste erro alto, qual é a interpretação mais provável?", "Overfitting", "Underfitting", "Convergência garantida", "O modelo ajustou-se demasiado aos dados de treino e generaliza mal."]
-      ]
-    },
-    {
-      "name": "RNN, LSTM e ECG",
-      "source": "APR06; T3b_RNN_LSTM; P3_ECG_MLN_CNN_LSTM",
-      "questions": [
-        ["O que transporta o estado escondido h_t de uma RNN?", "Um resumo da sequência observada até ao instante t", "A matriz de confusão do teste", "Apenas o valor da entrada no primeiro instante", "A recorrência combina a entrada atual com o estado anterior."],
-        ["O que significa partilhar pesos ao longo do tempo numa RNN?", "Usar as mesmas matrizes de parâmetros em diferentes instantes", "Reinicializar pesos aleatórios em cada instante", "Usar uma rede distinta para cada comprimento de sequência", "A mesma transformação recorrente é aplicada a cada passo temporal."],
-        ["Qual é o papel da gate forget numa LSTM?", "Controlar quanto do estado de célula anterior é preservado", "Escolher a classe final por softmax", "Gerar diretamente o próximo token do vocabulário", "A gate forget multiplica o estado c anterior antes da atualização."],
-        ["Com c anterior=0,4, forget=0,5, input=0,8 e candidato=0,25, qual é o novo c?", "0,4", "0,2", "0,65", "c=0,5×0,4+0,8×0,25=0,4."],
-        ["Porque é que LSTM ajuda face a uma RNN simples em dependências longas?", "O estado de célula e as gates facilitam preservar informação útil", "Elimina completamente o problema de gradientes", "Dispensa todos os pesos recorrentes", "A estrutura da célula oferece um caminho de informação mais controlado, embora não elimine todas as dificuldades."],
-        ["O que faz Backpropagation Through Time?", "Propaga gradientes pelos passos temporais de uma rede recorrente", "Divide os dados em treino e teste", "Substitui a função de ativação por hardlim", "Ao desenrolar a RNN, o gradiente atravessa as dependências entre instantes."],
-        ["Um ECG de 30 segundos amostrado a 300 Hz contém quantas amostras?", "9000", "300", "30 000", "Número de amostras = frequência de amostragem × duração = 300×30=9000."],
-        ["Dois picos R separados por 300 amostras a 300 Hz indicam que intervalo RR?", "1 segundo", "0,1 segundo", "300 segundos", "RR=300 amostras/300 amostras por segundo=1 segundo."],
-        ["Qual é a forma típica da entrada de uma LSTM em batch?", "(amostras, passos temporais, features)", "(classes, canais, labels)", "(features, epochs, métricas)", "Cada exemplo contém uma sequência de vetores de features."],
-        ["Porque se deve dividir ECG por registo ou paciente antes de criar janelas?", "Para impedir que janelas do mesmo sinal contaminem treino e teste", "Para aumentar artificialmente a accuracy", "Para eliminar a necessidade de normalização", "Janelas vizinhas são correlacionadas; a separação por registo/paciente reduz fuga de informação."],
-        ["Que simplificação caracteriza uma GRU face a uma LSTM?", "Usa gates update/reset sem estado de célula separado", "Não tem parâmetros recorrentes", "Exige sempre uma sequência de comprimento fixo 1", "A GRU combina mecanismos de memória com menos gates e sem c_t separado como na LSTM."]
-      ]
-    },
-    {
       "name": "Embeddings e Word2vec",
       "source": "P4_Embeddings; Cérebro/Cadeiras/APR/01",
       "questions": [
-        ["Qual é a ideia central da hipótese distribucional?", "Palavras em contextos semelhantes tendem a ter representações semelhantes", "Palavras com a mesma grafia têm sempre o mesmo sentido", "Todos os ids de tokens têm distância semântica definida", "As relações surgem dos contextos de uso, não do número do id."],
-        ["Para vocabulário V e dimensão d, quantos parâmetros tem uma tabela de embeddings simples?", "V×d", "V+d", "2V+d", "Cada uma das V linhas contém d valores aprendidos."],
-        ["Que forma resulta de aplicar Embedding a ids com forma (B,T)?", "(B,T,d)", "(d,B,T,V)", "(B,V)", "Cada id é substituído por um vetor de dimensão d."],
-        ["No skip-gram, o que se prevê a partir da palavra central?", "Palavras de contexto", "A etiqueta da frase inteira", "O comprimento do documento", "Skip-gram usa o centro para prever cada contexto da sua janela."],
-        ["No CBOW, qual é a entrada típica usada para prever a palavra central?", "Agregação dos vetores das palavras de contexto", "Apenas o id da palavra central", "A recompensa de um ambiente", "CBOW combina o contexto, frequentemente pela média, para prever o centro."],
-        ["Porque é caro usar softmax completo no skip-gram com vocabulário grande?", "O denominador percorre todas as V palavras", "A janela tem sempre tamanho V", "O modelo não usa vetores densos", "Calcular scores para todo o vocabulário custa aproximadamente O(Vd) por par."],
-        ["Qual é o objetivo de negative sampling?", "Distinguir pares reais de pares de ruído com poucos negativos", "Apagar tokens frequentes antes da janela", "Gerar frases de teste não rotuladas", "Em vez da softmax completa, a loss usa o par positivo e K pares negativos."],
-        ["No SGNS, quantas tabelas de vetores de dimensão V×d são normalmente treinadas?", "Duas", "Uma", "Quatro", "Há vetores de entrada para centros e vetores de saída para contextos; total 2Vd parâmetros."],
-        ["O que faz subsampling de palavras frequentes?", "Descarta algumas ocorrências antes de formar pares", "Acrescenta K exemplos negativos à loss", "Transforma cada palavra num vetor contextual", "Subsampling reduz a dominância de tokens muito frequentes no corpus."],
-        ["Porque um embedding estático tem dificuldade com a palavra 'banco' em sentidos diferentes?", "Usa o mesmo vetor para todas as ocorrências da palavra", "Não pode ter mais de uma dimensão", "Precisa obrigatoriamente de uma imagem", "A representação estática não depende do contexto específico da frase."]
+        [
+          "Qual é a ideia central da hipótese distribucional?",
+          "Palavras em contextos semelhantes tendem a ter representações semelhantes",
+          "Palavras com a mesma grafia têm sempre o mesmo sentido",
+          "Todos os ids de tokens têm distância semântica definida",
+          "As relações surgem dos contextos de uso, não do número do id."
+        ],
+        [
+          "Para vocabulário V e dimensão d, quantos parâmetros tem uma tabela de embeddings simples?",
+          "V×d",
+          "V+d",
+          "2V+d",
+          "Cada uma das V linhas contém d valores aprendidos."
+        ],
+        [
+          "Que forma resulta de aplicar Embedding a ids com forma (B,T)?",
+          "(B,T,d)",
+          "(d,B,T,V)",
+          "(B,V)",
+          "Cada id é substituído por um vetor de dimensão d."
+        ],
+        [
+          "No skip-gram, o que se prevê a partir da palavra central?",
+          "Palavras de contexto",
+          "A etiqueta da frase inteira",
+          "O comprimento do documento",
+          "Skip-gram usa o centro para prever cada contexto da sua janela."
+        ],
+        [
+          "No CBOW, qual é a entrada típica usada para prever a palavra central?",
+          "Agregação dos vetores das palavras de contexto",
+          "Apenas o id da palavra central",
+          "A recompensa de um ambiente",
+          "CBOW combina o contexto, frequentemente pela média, para prever o centro."
+        ],
+        [
+          "Porque é caro usar softmax completo no skip-gram com vocabulário grande?",
+          "O denominador percorre todas as V palavras",
+          "A janela tem sempre tamanho V",
+          "O modelo não usa vetores densos",
+          "Calcular scores para todo o vocabulário custa aproximadamente O(Vd) por par."
+        ],
+        [
+          "Qual é o objetivo de negative sampling?",
+          "Distinguir pares reais de pares de ruído com poucos negativos",
+          "Apagar tokens frequentes antes da janela",
+          "Gerar frases de teste não rotuladas",
+          "Em vez da softmax completa, a loss usa o par positivo e K pares negativos."
+        ],
+        [
+          "No SGNS, quantas tabelas de vetores de dimensão V×d são normalmente treinadas?",
+          "Duas",
+          "Uma",
+          "Quatro",
+          "Há vetores de entrada para centros e vetores de saída para contextos; total 2Vd parâmetros."
+        ],
+        [
+          "O que faz subsampling de palavras frequentes?",
+          "Descarta algumas ocorrências antes de formar pares",
+          "Acrescenta K exemplos negativos à loss",
+          "Transforma cada palavra num vetor contextual",
+          "Subsampling reduz a dominância de tokens muito frequentes no corpus."
+        ],
+        [
+          "Porque um embedding estático tem dificuldade com a palavra 'banco' em sentidos diferentes?",
+          "Usa o mesmo vetor para todas as ocorrências da palavra",
+          "Não pode ter mais de uma dimensão",
+          "Precisa obrigatoriamente de uma imagem",
+          "A representação estática não depende do contexto específico da frase."
+        ]
       ]
     },
     {
       "name": "GloVe, avaliação e BPE",
       "source": "P4_Embeddings; Cérebro/Cadeiras/APR/01",
       "questions": [
-        ["Que informação caracteriza o treino do GloVe?", "Contagens globais de coocorrência entre palavras", "Apenas a última palavra de cada frase", "Recompensas descontadas de trajetórias", "GloVe ajusta produtos internos ao logaritmo de coocorrências observadas."],
-        ["Porque a loss do GloVe considera apenas X_ij>0?", "Porque log(0) não está definido e a matriz pode ser esparsa", "Porque todos os pares ausentes têm probabilidade 1", "Porque o bias tem de ser zero", "A formulação usa o logaritmo de contagens positivas."],
-        ["Qual é a representação final indicada nas notas para GloVe?", "Soma dos vetores das duas tabelas", "Apenas a matriz de biases", "A média das recompensas", "No material, a representação final é W + W tilde."],
-        ["Se X_ab conta uma coocorrência a distância 2 com peso 1/distância, quanto é acrescentado?", "0,5", "2", "1", "O peso 1/Δ dá 1/2 para distância 2."],
-        ["O que mede a similaridade cosseno entre vetores não nulos?", "O alinhamento angular normalizado", "A diferença dos tamanhos do vocabulário", "A frequência absoluta de cada palavra", "É o produto interno dividido pelo produto das normas."],
-        ["Numa analogia vetorial a:b::c:?, qual é a consulta usual?", "b−a+c", "a+b+c", "a−b−c", "A diferença b−a é transferida para c, procurando-se um vizinho do resultado."],
-        ["Porque reportar coverage junto com accuracy de analogias?", "Porque só uma parte das questões pode ter todas as palavras no vocabulário", "Porque coverage é sempre igual à accuracy", "Porque o cosseno exige vetores de dimensão 1", "Uma accuracy alta num subconjunto muito pequeno pode ser pouco representativa."],
-        ["Qual é o primeiro tipo de unidade usado pelo BPE apresentado no material?", "Caracteres e marcador de fim de palavra", "Frases inteiras", "Vetores GloVe pré-treinados", "O BPE começa com símbolos elementares e aprende fusões de pares adjacentes."],
-        ["Ao codificar uma palavra nova com BPE, em que ordem se aplicam as fusões?", "Na ordem em que foram aprendidas", "Da fusão menos frequente para a mais frequente no texto novo", "Por ordem aleatória a cada ocorrência", "A sequência de regras aprendidas define a tokenização da nova palavra."],
-        ["O que tende a acontecer quando se aprendem mais fusões BPE?", "Sequências mais curtas e vocabulário maior", "Vocabulário menor e sequências sempre maiores", "Os tokens passam automaticamente a ser vetores contextuais", "Mais fusões juntam unidades; isso reduz tipicamente o número de tokens por frase e amplia o vocabulário."]
+        [
+          "Que informação caracteriza o treino do GloVe?",
+          "Contagens globais de coocorrência entre palavras",
+          "Apenas a última palavra de cada frase",
+          "Recompensas descontadas de trajetórias",
+          "GloVe ajusta produtos internos ao logaritmo de coocorrências observadas."
+        ],
+        [
+          "Porque a loss do GloVe considera apenas X_ij>0?",
+          "Porque log(0) não está definido e a matriz pode ser esparsa",
+          "Porque todos os pares ausentes têm probabilidade 1",
+          "Porque o bias tem de ser zero",
+          "A formulação usa o logaritmo de contagens positivas."
+        ],
+        [
+          "Qual é a representação final indicada nas notas para GloVe?",
+          "Soma dos vetores das duas tabelas",
+          "Apenas a matriz de biases",
+          "A média das recompensas",
+          "No material, a representação final é W + W tilde."
+        ],
+        [
+          "Se X_ab conta uma coocorrência a distância 2 com peso 1/distância, quanto é acrescentado?",
+          "0,5",
+          "2",
+          "1",
+          "O peso 1/Δ dá 1/2 para distância 2."
+        ],
+        [
+          "O que mede a similaridade cosseno entre vetores não nulos?",
+          "O alinhamento angular normalizado",
+          "A diferença dos tamanhos do vocabulário",
+          "A frequência absoluta de cada palavra",
+          "É o produto interno dividido pelo produto das normas."
+        ],
+        [
+          "Numa analogia vetorial a:b::c:?, qual é a consulta usual?",
+          "b−a+c",
+          "a+b+c",
+          "a−b−c",
+          "A diferença b−a é transferida para c, procurando-se um vizinho do resultado."
+        ],
+        [
+          "Porque reportar coverage junto com accuracy de analogias?",
+          "Porque só uma parte das questões pode ter todas as palavras no vocabulário",
+          "Porque coverage é sempre igual à accuracy",
+          "Porque o cosseno exige vetores de dimensão 1",
+          "Uma accuracy alta num subconjunto muito pequeno pode ser pouco representativa."
+        ],
+        [
+          "Qual é o primeiro tipo de unidade usado pelo BPE apresentado no material?",
+          "Caracteres e marcador de fim de palavra",
+          "Frases inteiras",
+          "Vetores GloVe pré-treinados",
+          "O BPE começa com símbolos elementares e aprende fusões de pares adjacentes."
+        ],
+        [
+          "Ao codificar uma palavra nova com BPE, em que ordem se aplicam as fusões?",
+          "Na ordem em que foram aprendidas",
+          "Da fusão menos frequente para a mais frequente no texto novo",
+          "Por ordem aleatória a cada ocorrência",
+          "A sequência de regras aprendidas define a tokenização da nova palavra."
+        ],
+        [
+          "O que tende a acontecer quando se aprendem mais fusões BPE?",
+          "Sequências mais curtas e vocabulário maior",
+          "Vocabulário menor e sequências sempre maiores",
+          "Os tokens passam automaticamente a ser vetores contextuais",
+          "Mais fusões juntam unidades; isso reduz tipicamente o número de tokens por frase e amplia o vocabulário."
+        ]
       ]
     },
     {
       "name": "Seq2Seq e atenção",
       "source": "P5_Seq2Seq; Cérebro/Cadeiras/APR/02",
       "questions": [
-        ["Qual é o bottleneck de um encoder–decoder sem atenção?", "Comprimir toda a origem num único vetor fixo", "Usar vários estados do encoder em cada passo", "Aplicar softmax à saída", "Um único vetor pode perder detalhes, sobretudo em sequências longas."],
-        ["No modelo com atenção, o que são as keys e values do decoder?", "Estados produzidos pelo encoder", "Tokens futuros ainda desconhecidos", "Gradientes da loss de validação", "A query do decoder compara-se aos estados do encoder, que também são agregados como values."],
-        ["Porque se divide o produto Q·K pela raiz da dimensão da key?", "Para controlar a escala dos scores e a saturação da softmax", "Para apagar todas as posições de padding", "Para tornar o produto interno sempre negativo", "Scores muito grandes podem tornar a distribuição demasiado concentrada e dificultar o treino."],
-        ["Como se deve mascarar uma posição de padding antes da softmax da atenção?", "Pôr o respetivo score em −infinito", "Pôr o value a 1 depois da softmax", "Duplicar a posição na query", "A softmax atribui peso zero a um score de −infinito."],
-        ["Se query tem forma (B,d) e keys (B,S,d), que forma têm os scores por posição?", "(B,S)", "(B,d,S,d)", "(S,d)", "Há um score para cada uma das S posições da origem em cada exemplo."],
-        ["Em que eixo se aplica softmax aos scores de atenção sobre a origem?", "No eixo das posições da origem", "No eixo das amostras do batch", "No eixo do vocabulário do alvo", "Os pesos de cada query devem somar 1 ao longo das keys válidas."],
-        ["O que representa o vetor de contexto c_t da atenção?", "Soma ponderada dos values pelos pesos de atenção", "A soma simples de todos os biases", "A última loss de validação", "c_t agrega os estados do encoder relevantes para o passo atual do decoder."],
-        ["Se os scores são [0,2] e só há duas posições válidas, qual posição recebe maior peso após softmax?", "A segunda", "A primeira", "Ambas recebem obrigatoriamente 0,5", "A softmax preserva a ordem dos scores; 2 gera peso maior que 0."],
-        ["O que muda da atenção do Seq2Seq para self-attention?", "Query, keys e values derivam da mesma sequência na self-attention", "Self-attention elimina todas as projeções aprendidas", "Seq2Seq só pode usar uma posição de origem", "Na cross-attention, decoder consulta encoder; na self-attention a sequência consulta-se a si própria."],
-        ["Qual é o efeito de mascarar todas as posições da origem para uma query?", "A softmax deixa de definir uma distribuição válida", "O contexto torna-se exatamente a query", "Os pesos ficam uniformes sem problema", "Cada linha da atenção precisa de pelo menos uma posição válida."]
+        [
+          "Qual é o bottleneck de um encoder–decoder sem atenção?",
+          "Comprimir toda a origem num único vetor fixo",
+          "Usar vários estados do encoder em cada passo",
+          "Aplicar softmax à saída",
+          "Um único vetor pode perder detalhes, sobretudo em sequências longas."
+        ],
+        [
+          "No modelo com atenção, o que são as keys e values do decoder?",
+          "Estados produzidos pelo encoder",
+          "Tokens futuros ainda desconhecidos",
+          "Gradientes da loss de validação",
+          "A query do decoder compara-se aos estados do encoder, que também são agregados como values."
+        ],
+        [
+          "Porque se divide o produto Q·K pela raiz da dimensão da key?",
+          "Para controlar a escala dos scores e a saturação da softmax",
+          "Para apagar todas as posições de padding",
+          "Para tornar o produto interno sempre negativo",
+          "Scores muito grandes podem tornar a distribuição demasiado concentrada e dificultar o treino."
+        ],
+        [
+          "Como se deve mascarar uma posição de padding antes da softmax da atenção?",
+          "Pôr o respetivo score em −infinito",
+          "Pôr o value a 1 depois da softmax",
+          "Duplicar a posição na query",
+          "A softmax atribui peso zero a um score de −infinito."
+        ],
+        [
+          "Se query tem forma (B,d) e keys (B,S,d), que forma têm os scores por posição?",
+          "(B,S)",
+          "(B,d,S,d)",
+          "(S,d)",
+          "Há um score para cada uma das S posições da origem em cada exemplo."
+        ],
+        [
+          "Em que eixo se aplica softmax aos scores de atenção sobre a origem?",
+          "No eixo das posições da origem",
+          "No eixo das amostras do batch",
+          "No eixo do vocabulário do alvo",
+          "Os pesos de cada query devem somar 1 ao longo das keys válidas."
+        ],
+        [
+          "O que representa o vetor de contexto c_t da atenção?",
+          "Soma ponderada dos values pelos pesos de atenção",
+          "A soma simples de todos os biases",
+          "A última loss de validação",
+          "c_t agrega os estados do encoder relevantes para o passo atual do decoder."
+        ],
+        [
+          "Se os scores são [0,2] e só há duas posições válidas, qual posição recebe maior peso após softmax?",
+          "A segunda",
+          "A primeira",
+          "Ambas recebem obrigatoriamente 0,5",
+          "A softmax preserva a ordem dos scores; 2 gera peso maior que 0."
+        ],
+        [
+          "O que muda da atenção do Seq2Seq para self-attention?",
+          "Query, keys e values derivam da mesma sequência na self-attention",
+          "Self-attention elimina todas as projeções aprendidas",
+          "Seq2Seq só pode usar uma posição de origem",
+          "Na cross-attention, decoder consulta encoder; na self-attention a sequência consulta-se a si própria."
+        ],
+        [
+          "Qual é o efeito de mascarar todas as posições da origem para uma query?",
+          "A softmax deixa de definir uma distribuição válida",
+          "O contexto torna-se exatamente a query",
+          "Os pesos ficam uniformes sem problema",
+          "Cada linha da atenção precisa de pelo menos uma posição válida."
+        ]
       ]
     },
     {
       "name": "Tradução, decoding e BLEU",
       "source": "P5_Seq2Seq; Cérebro/Cadeiras/APR/02",
       "questions": [
-        ["O que entra no decoder durante teacher forcing no treino?", "O token correto anterior", "Sempre a previsão anterior do próprio modelo", "A última palavra da origem em todos os passos", "Teacher forcing fornece o histórico de referência durante o treino."],
-        ["Para o alvo 'o gato <eos>', qual é uma entrada alinhada para teacher forcing?", "'<bos> o gato'", "'o gato <eos>' sem deslocamento", "'<pad> <pad> <pad>'", "A entrada começa com <bos> e os alvos ficam deslocados um passo à frente."],
-        ["O que é exposure bias em Seq2Seq?", "Diferença entre históricos corretos vistos no treino e previsões reutilizadas na inferência", "Erro causado apenas por vocabulário pequeno", "Uso de dois embeddings em vez de um", "Na inferência o modelo condiciona-se nas próprias saídas, que podem conter erros acumulados."],
-        ["O que faz scheduled sampling?", "Mistura tokens corretos e previstos como entrada durante o treino", "Substitui todas as palavras por padding", "Escolhe sempre a sequência mais curta", "A mistura aproxima gradualmente o histórico de treino das condições de inferência."],
-        ["O que faz greedy decoding em cada passo?", "Escolhe o token de maior probabilidade local", "Explora todas as sequências possíveis", "Seleciona aleatoriamente uma hipótese terminada", "Greedy decide localmente sem manter várias hipóteses concorrentes."],
-        ["Com beam width k=1 e as mesmas regras de paragem, a que método equivale beam search?", "Greedy decoding", "Amostragem top-p", "Teacher forcing", "Um beam com só uma hipótese mantém apenas a melhor expansão local."],
-        ["Porque se somam log-probabilidades no beam search?", "Para evitar multiplicar muitas probabilidades pequenas", "Porque a soma dá sempre um score positivo", "Porque dispensa a probabilidade dos tokens", "O logaritmo transforma o produto das probabilidades condicionais numa soma."],
-        ["O que acontece a uma hipótese quando gera <eos> no beam search?", "Fica terminada e deixa de ser expandida", "Volta ao estado inicial", "Recebe padding e continua a gerar normalmente", "<eos> marca o fim da sequência candidata."],
-        ["No BLEU sem smoothing, o que acontece se uma precisão n-gram p_n for zero?", "O BLEU calculado fica zero", "O BLEU fica sempre 100", "O brevity penalty passa a infinito", "A média geométrica contém o produto das precisões; um fator zero anula o resultado."],
-        ["Se uma candidata tem 4 tokens e a referência efetiva 5, qual é o brevity penalty?", "exp(−0,25), aproximadamente 0,779", "1, porque a candidata é mais curta", "exp(0,25), aproximadamente 1,284", "Como c<r, BP=exp(1−r/c)=exp(1−5/4)=exp(−0,25)."]
-      ]
-    },
-    {
-      "name": "Perceptron",
-      "source": "APR02; T2a.Perceptron; P2a_Perceptron",
-      "questions": [
-        ["Que fronteira de decisão representa um perceptron de camada única em duas dimensões?", "Uma reta", "Uma circunferência arbitrária", "Uma superfície necessariamente cúbica", "A equação w1·x1+w2·x2+b=0 define uma reta no plano."],
-        ["Qual destes problemas não pode ser resolvido por um único perceptron linear?", "XOR", "AND", "OR", "XOR não é linearmente separável; uma única fronteira linear não separa as classes."],
-        ["No perceptron com hardlim, qual é a saída quando w·x+b=0?", "1, pela convenção usada nos materiais", "0, sempre", "Uma probabilidade de 0,5", "A função hardlim definida nos materiais devolve 1 para entrada não negativa."],
-        ["Com x=(1,0), w=(0,2; −0,4), b=−0,3 e alvo 1, qual é a previsão inicial?", "0", "1", "−0,1", "A soma é 0,2−0,3=−0,1; hardlim devolve 0."],
-        ["Para erro e=t−y, qual é a regra online de atualização dos pesos?", "w novo = w + η·e·x", "w novo = w − η·e·x", "w novo = w + e, independentemente de x", "A correção da regra clássica do perceptron é proporcional ao erro, à entrada e à taxa de aprendizagem."],
-        ["No exemplo x=(1,0), w=(0,2; −0,4), b=−0,3, alvo 1 e η=0,5, qual fica o novo bias?", "0,2", "−0,8", "−0,3", "A previsão era 0, logo e=1; b novo = −0,3 + 0,5 = 0,2."],
-        ["O que faz o bias de um neurónio linear?", "Desloca a fronteira de decisão", "Substitui todos os pesos", "Normaliza as entradas entre 0 e 1", "O bias altera o termo constante da soma ponderada e desloca a fronteira."],
-        ["O que significa uma época de treino?", "Uma passagem por todos os exemplos de treino", "Uma única atualização de um peso", "Uma avaliação final no teste", "Uma época cobre o conjunto de treino; pode conter muitas atualizações."],
-        ["Se os dados não forem linearmente separáveis, o que pode acontecer à regra clássica do perceptron?", "Pode oscilar sem chegar a erro zero", "Converge sempre em uma época", "Passa automaticamente a usar uma fronteira não linear", "A garantia de convergência depende de separabilidade e das condições da regra."],
-        ["Porque é que uma saída hardlim não deve ser interpretada como probabilidade calibrada?", "Só devolve uma classe discreta após um limiar", "Porque o bias é sempre zero", "Porque os pesos não são aprendidos", "O hardlim informa a classe prevista, sem quantificar confiança probabilística."]
-      ]
-    },
-    {
-      "name": "MLP e backpropagation",
-      "source": "APR03; T2b.MLNN; P2b_MLNN",
-      "questions": [
-        ["Porque precisa uma MLP de ativações não lineares nas camadas escondidas?", "Sem elas, a composição de camadas lineares continua linear", "Porque a função de perda deixa de existir", "Porque o número de pesos seria sempre zero", "Várias transformações lineares consecutivas equivalem a uma transformação linear."],
-        ["Qual é o papel da propagação para a frente?", "Calcular ativações e previsões a partir das entradas", "Atualizar diretamente os pesos sem calcular a saída", "Separar treino e teste", "O forward aplica pesos, biases e ativações até produzir a previsão."],
-        ["Que regra matemática sustenta a propagação do gradiente pelas camadas?", "Regra da cadeia", "Regra de Bayes", "Lei dos grandes números", "Backpropagation deriva a loss relativamente aos parâmetros através das composições de funções."],
-        ["Qual é a derivada da sigmoid expressa pela sua saída s?", "s(1−s)", "1−s²", "1 para qualquer entrada positiva", "Se s=σ(z), então σ'(z)=σ(z)(1−σ(z))."],
-        ["Porque pode a sigmoid provocar gradientes muito pequenos?", "Satura nas caudas e a derivada aproxima-se de zero", "A derivada cresce sem limite nas caudas", "A sigmoid não tem derivada", "Quando a ativação está perto de 0 ou 1, s(1−s) é pequeno."],
-        ["Qual é uma escolha comum para a camada de saída de uma regressão?", "Saída linear", "Softmax obrigatória", "Hardlim obrigatório", "Uma saída linear permite prever valores contínuos sem os limitar a classes."],
-        ["Qual é uma combinação apropriada para classificação binária?", "Sigmoid na saída e binary cross-entropy", "Saída linear e BLEU", "Hardlim e erro de Bellman", "A sigmoid representa um score em (0,1) e BCE mede a perda binária."],
-        ["Qual dos seguintes é um hiperparâmetro, e não um parâmetro aprendido?", "Taxa de aprendizagem", "Peso de uma ligação", "Bias de um neurónio", "A taxa de aprendizagem é definida para o processo de treino; pesos e biases são ajustados."],
-        ["Se a loss for (t−y)² em vez de (t−y)²/2, que diferença surge no gradiente?", "Aparece um fator 2", "O gradiente fica sempre nulo", "O sinal inverte-se necessariamente", "A derivada do quadrado traz o fator 2; dividi-lo por 2 na loss cancela-o."],
-        ["O que distingue uma rede feedforward de uma RNN?", "A feedforward não mantém estado temporal recorrente", "A feedforward usa sempre apenas uma camada", "A RNN não tem parâmetros aprendidos", "Numa feedforward o sinal flui da entrada para a saída sem reutilizar estado entre passos temporais."]
-      ]
-    },
-    {
-      "name": "Otimização e regularização",
-      "source": "APR04; T3a.DeepModels; P3_DeepModels",
-      "questions": [
-        ["Com L(w)=(w−3)², w=1 e η=0,1, qual é o próximo w por gradient descent?", "1,4", "0,6", "3,0", "O gradiente em w=1 é −4; w novo=1−0,1·(−4)=1,4."],
-        ["O que combina o otimizador Adam?", "Primeiro momento dos gradientes e escala adaptativa baseada no segundo momento", "Apenas seleção aleatória de exemplos", "Apenas normalização min-max das entradas", "Adam usa estimativas de média e quadrado dos gradientes, com correção de bias."],
-        ["Qual é o objetivo do momentum?", "Suavizar oscilações usando histórico de gradientes", "Eliminar a necessidade de calcular gradientes", "Aumentar o número de classes", "O momento acumula informação de passos anteriores, estabilizando o percurso."],
-        ["Uma taxa de aprendizagem demasiado alta pode causar o quê?", "Divergência ou oscilações", "Convergência garantida mais rápida", "Gradientes sempre iguais a zero", "Passos grandes podem ultrapassar repetidamente a região de mínimo."],
-        ["Qual é um efeito típico da regularização L1?", "Favorecer pesos esparsos", "Duplicar sempre os parâmetros", "Obrigar a loss de treino a zero", "A penalização pelo valor absoluto pode levar alguns pesos exatamente a zero."],
-        ["Qual é um efeito típico da regularização L2?", "Penalizar pesos grandes", "Eliminar a necessidade de validação", "Converter automaticamente uma CNN numa RNN", "A penalização quadrática desencoraja magnitudes elevadas dos pesos."],
-        ["Em que fase se aplica dropout numa rede comum?", "Durante o treino", "Só na avaliação final", "Apenas antes de dividir os dados", "O dropout desativa unidades aleatoriamente no treino; na inferência usa-se a rede completa com a escala apropriada."],
-        ["Que conjunto deve orientar early stopping?", "Validação", "Teste final", "Dados futuros ainda não recolhidos", "O early stopping acompanha a loss de validação sem usar o teste para tomar decisões."],
-        ["O que caracteriza um gradiente que desaparece?", "Camadas iniciais recebem derivadas quase nulas", "Todas as derivadas crescem sem limite", "A loss é sempre negativa", "Multiplicações sucessivas por derivadas pequenas reduzem o sinal de aprendizagem."],
-        ["Uma camada Dense com 3 entradas e 4 neurónios, com bias, tem quantos parâmetros?", "16", "12", "7", "São 3×4=12 pesos e 4 biases, total 16."]
-      ]
-    },
-    {
-      "name": "Redes convolucionais",
-      "source": "APR05; T3a.DeepModels; P3_ECG_MLN_CNN_LSTM",
-      "questions": [
-        ["O que significa partilha de pesos numa CNN?", "O mesmo filtro é aplicado em várias posições da entrada", "Cada posição recebe um filtro totalmente independente", "O filtro é copiado para a camada de saída sem treino", "A partilha permite detetar o mesmo padrão local em posições diferentes com menos parâmetros."],
-        ["Uma entrada 6×6 com kernel 3×3, sem padding e stride 1, produz que dimensão espacial?", "4×4", "6×6", "3×3", "Por eixo: floor((6−3)/1)+1=4."],
-        ["Uma entrada 28×28 com kernel 3×3, sem padding e stride 2, produz que dimensão espacial?", "13×13", "14×14", "26×26", "Por eixo: floor((28−3)/2)+1=13."],
-        ["Uma convolução 3×3 com 1 canal de entrada, 8 filtros e bias tem quantos parâmetros?", "80", "72", "8", "Cada filtro tem 3×3×1 pesos e 1 bias; (9+1)×8=80."],
-        ["Qual é o papel de max pooling 2×2 com stride 2?", "Reduzir dimensões espaciais escolhendo o máximo de cada janela", "Aprender 4 novos filtros por janela", "Garantir invariância a qualquer rotação", "Pooling resume cada janela; a versão max usa o maior valor e não tem pesos treináveis comuns."],
-        ["O que muda quando se aumenta o stride da convolução, mantendo os restantes parâmetros?", "O mapa de saída tende a ficar menor", "O número de canais de entrada aumenta", "O kernel deixa de ser treinável", "Um deslocamento maior visita menos posições espaciais."],
-        ["Qual é uma vantagem do Global Average Pooling face a Flatten seguido de uma camada Dense grande?", "Pode reduzir muito o número de parâmetros", "Preserva todas as posições como valores separados", "Aumenta sempre a resolução espacial", "Resume cada canal num valor, evitando ligar todas as posições a uma camada Dense extensa."],
-        ["Que tipo de convolução é natural para um sinal ECG como série temporal?", "Conv1D", "Conv3D obrigatória", "Apenas Conv2D em imagens RGB", "O ECG é um sinal temporal; filtros 1D procuram padrões locais ao longo do tempo."],
-        ["Na maioria das bibliotecas de CNN, que operação corresponde ao cálculo chamado convolução?", "Correlação cruzada sem inverter o kernel", "Produto matricial sem janela local", "Inversão temporal obrigatória do sinal", "As implementações usuais aplicam o kernel diretamente à janela, sem a inversão da convolução matemática estrita."],
-        ["O que representa um feature map?", "A resposta espacial ou temporal de um filtro", "A lista de labels do treino", "A matriz de confusão", "Cada filtro produz um mapa de ativações que indica onde detetou o padrão aprendido."]
+        [
+          "O que entra no decoder durante teacher forcing no treino?",
+          "O token correto anterior",
+          "Sempre a previsão anterior do próprio modelo",
+          "A última palavra da origem em todos os passos",
+          "Teacher forcing fornece o histórico de referência durante o treino."
+        ],
+        [
+          "Para o alvo 'o gato <eos>', qual é uma entrada alinhada para teacher forcing?",
+          "'<bos> o gato'",
+          "'o gato <eos>' sem deslocamento",
+          "'<pad> <pad> <pad>'",
+          "A entrada começa com <bos> e os alvos ficam deslocados um passo à frente."
+        ],
+        [
+          "O que é exposure bias em Seq2Seq?",
+          "Diferença entre históricos corretos vistos no treino e previsões reutilizadas na inferência",
+          "Erro causado apenas por vocabulário pequeno",
+          "Uso de dois embeddings em vez de um",
+          "Na inferência o modelo condiciona-se nas próprias saídas, que podem conter erros acumulados."
+        ],
+        [
+          "O que faz scheduled sampling?",
+          "Mistura tokens corretos e previstos como entrada durante o treino",
+          "Substitui todas as palavras por padding",
+          "Escolhe sempre a sequência mais curta",
+          "A mistura aproxima gradualmente o histórico de treino das condições de inferência."
+        ],
+        [
+          "O que faz greedy decoding em cada passo?",
+          "Escolhe o token de maior probabilidade local",
+          "Explora todas as sequências possíveis",
+          "Seleciona aleatoriamente uma hipótese terminada",
+          "Greedy decide localmente sem manter várias hipóteses concorrentes."
+        ],
+        [
+          "Com beam width k=1 e as mesmas regras de paragem, a que método equivale beam search?",
+          "Greedy decoding",
+          "Amostragem top-p",
+          "Teacher forcing",
+          "Um beam com só uma hipótese mantém apenas a melhor expansão local."
+        ],
+        [
+          "Porque se somam log-probabilidades no beam search?",
+          "Para evitar multiplicar muitas probabilidades pequenas",
+          "Porque a soma dá sempre um score positivo",
+          "Porque dispensa a probabilidade dos tokens",
+          "O logaritmo transforma o produto das probabilidades condicionais numa soma."
+        ],
+        [
+          "O que acontece a uma hipótese quando gera <eos> no beam search?",
+          "Fica terminada e deixa de ser expandida",
+          "Volta ao estado inicial",
+          "Recebe padding e continua a gerar normalmente",
+          "<eos> marca o fim da sequência candidata."
+        ],
+        [
+          "No BLEU sem smoothing, o que acontece se uma precisão n-gram p_n for zero?",
+          "O BLEU calculado fica zero",
+          "O BLEU fica sempre 100",
+          "O brevity penalty passa a infinito",
+          "A média geométrica contém o produto das precisões; um fator zero anula o resultado."
+        ],
+        [
+          "Se uma candidata tem 4 tokens e a referência efetiva 5, qual é o brevity penalty?",
+          "exp(−0,25), aproximadamente 0,779",
+          "1, porque a candidata é mais curta",
+          "exp(0,25), aproximadamente 1,284",
+          "Como c<r, BP=exp(1−r/c)=exp(1−5/4)=exp(−0,25)."
+        ]
       ]
     },
     {
       "name": "Transformers e self-attention",
       "source": "P6_MiniGPT; Cérebro/Cadeiras/APR/03",
       "questions": [
-        ["Como se obtêm Q, K e V numa camada de self-attention?", "Projetando a mesma sequência de entrada com matrizes aprendidas diferentes", "Copiando os labels do treino três vezes", "Lendo apenas a última posição da sequência", "Q=XW_Q, K=XW_K e V=XW_V são projeções da mesma entrada."],
-        ["Qual é a forma da matriz de scores de uma head com T tokens, antes de incluir batch e heads?", "(T,T)", "(T,d)", "(V,T)", "Cada posição query obtém um score para cada posição key."],
-        ["Numa máscara causal de GPT, que posições pode consultar o token na posição i?", "Posições j menores ou iguais a i", "Apenas posições j maiores que i", "Todas as posições futuras, mas não a própria", "A máscara impede acesso ao futuro e mantém visível a diagonal."],
-        ["Porque é que a máscara causal deve ser aplicada antes da softmax?", "Para dar peso zero às posições futuras", "Para apagar o embedding do token atual", "Para alterar o tamanho do vocabulário", "Scores futuros recebem −infinito e, após softmax, peso zero."],
-        ["Se d=128 e existem 8 heads de igual largura, qual é a dimensão por head?", "16", "8", "1024", "d_k=d/h=128/8=16."],
-        ["Depois de separar Q, K e V em heads, qual é a forma típica com batch B e comprimento T?", "(B,h,T,d/h)", "(h,B,d,T,T)", "(B,V,h)", "A dimensão do embedding é dividida entre as h heads."],
-        ["Para que servem embeddings posicionais explícitos num Transformer?", "Fornecer informação sobre a ordem dos tokens", "Substituir a loss de treino", "Fazer o vocabulário diminuir automaticamente", "Self-attention sem posição não distingue diretamente a ordem dos elementos."],
-        ["No bloco pre-norm do mini-GPT, quando é aplicada LayerNorm?", "Antes da subcamada de atenção ou FFN dentro do residual", "Apenas depois da projeção final para o vocabulário", "Só sobre os tokens de padding", "O bloco usa X + MHA(LN(X)) e depois X + FFN(LN(X))."],
-        ["Qual é a função da FFN num bloco GPT do material?", "Transformar cada posição com projeções d→4d→d e GELU", "Selecionar a ação greedy do ambiente", "Calcular BLEU em cada head", "A FFN atua por posição após a atenção, com expansão intermédia e não linearidade."],
-        ["Qual é a diferença entre máscara causal e máscara de padding?", "A causal bloqueia o futuro; a de padding ignora posições artificiais", "São sempre a mesma matriz e função", "A de padding seleciona apenas os alvos de SFT", "As duas máscaras restringem posições por motivos diferentes."]
+        [
+          "Como se obtêm Q, K e V numa camada de self-attention?",
+          "Projetando a mesma sequência de entrada com matrizes aprendidas diferentes",
+          "Copiando os labels do treino três vezes",
+          "Lendo apenas a última posição da sequência",
+          "Q=XW_Q, K=XW_K e V=XW_V são projeções da mesma entrada."
+        ],
+        [
+          "Qual é a forma da matriz de scores de uma head com T tokens, antes de incluir batch e heads?",
+          "(T,T)",
+          "(T,d)",
+          "(V,T)",
+          "Cada posição query obtém um score para cada posição key."
+        ],
+        [
+          "Numa máscara causal de GPT, que posições pode consultar o token na posição i?",
+          "Posições j menores ou iguais a i",
+          "Apenas posições j maiores que i",
+          "Todas as posições futuras, mas não a própria",
+          "A máscara impede acesso ao futuro e mantém visível a diagonal."
+        ],
+        [
+          "Porque é que a máscara causal deve ser aplicada antes da softmax?",
+          "Para dar peso zero às posições futuras",
+          "Para apagar o embedding do token atual",
+          "Para alterar o tamanho do vocabulário",
+          "Scores futuros recebem −infinito e, após softmax, peso zero."
+        ],
+        [
+          "Se d=128 e existem 8 heads de igual largura, qual é a dimensão por head?",
+          "16",
+          "8",
+          "1024",
+          "d_k=d/h=128/8=16."
+        ],
+        [
+          "Depois de separar Q, K e V em heads, qual é a forma típica com batch B e comprimento T?",
+          "(B,h,T,d/h)",
+          "(h,B,d,T,T)",
+          "(B,V,h)",
+          "A dimensão do embedding é dividida entre as h heads."
+        ],
+        [
+          "Para que servem embeddings posicionais explícitos num Transformer?",
+          "Fornecer informação sobre a ordem dos tokens",
+          "Substituir a loss de treino",
+          "Fazer o vocabulário diminuir automaticamente",
+          "Self-attention sem posição não distingue diretamente a ordem dos elementos."
+        ],
+        [
+          "No bloco pre-norm do mini-GPT, quando é aplicada LayerNorm?",
+          "Antes da subcamada de atenção ou FFN dentro do residual",
+          "Apenas depois da projeção final para o vocabulário",
+          "Só sobre os tokens de padding",
+          "O bloco usa X + MHA(LN(X)) e depois X + FFN(LN(X))."
+        ],
+        [
+          "Qual é a função da FFN num bloco GPT do material?",
+          "Transformar cada posição com projeções d→4d→d e GELU",
+          "Selecionar a ação greedy do ambiente",
+          "Calcular BLEU em cada head",
+          "A FFN atua por posição após a atenção, com expansão intermédia e não linearidade."
+        ],
+        [
+          "Qual é a diferença entre máscara causal e máscara de padding?",
+          "A causal bloqueia o futuro; a de padding ignora posições artificiais",
+          "São sempre a mesma matriz e função",
+          "A de padding seleciona apenas os alvos de SFT",
+          "As duas máscaras restringem posições por motivos diferentes."
+        ]
       ]
     },
     {
       "name": "GPT e pré-treino",
       "source": "P6_MiniGPT; Cérebro/Cadeiras/APR/03",
       "questions": [
-        ["Que arquitetura caracteriza o mini-GPT apresentado?", "Decoder-only autoregressivo", "Encoder-only bidirecional sem máscara", "Um perceptron de camada única", "O modelo prevê o próximo token a partir do prefixo com atenção causal."],
-        ["Na frase de entrada 'Once upon a time', qual é um alvo deslocado um token?", "'upon a time there'", "'Once upon a time'", "'time Once upon a'", "No pré-treino autoregressivo, cada posição tenta prever o token seguinte."],
-        ["Porque o treino de GPT pode calcular perdas de várias posições em paralelo?", "A máscara causal preserva a restrição de prefixo em todas as posições", "Porque o modelo vê os alvos futuros como entrada livre", "Porque não usa atenção", "A matriz causal impede fuga de futuro apesar do cálculo matricial paralelo."],
-        ["Como se calcula a perplexidade a partir da cross-entropy média L com log natural?", "exp(L)", "ln(L)", "1−L", "Perplexidade é e elevado à loss média por token."],
-        ["Se o modelo prevê uniformemente entre V tokens, qual é a perplexidade?", "V", "1/V", "0", "Uma distribuição uniforme tem loss ln(V), logo PPL=exp(ln V)=V."],
-        ["Que comparação de perplexidade é mais interpretável?", "Modelos avaliados nos mesmos alvos com a mesma tokenização", "Modelos avaliados em vocabulários e corpora totalmente diferentes sem ajuste", "Apenas modelos com número idêntico de heads", "A unidade token depende do tokenizer; mudar a tokenização altera a escala da perplexidade."],
-        ["O que significa weight tying na head de saída do GPT?", "Reutilizar os pesos da tabela de embeddings de tokens", "Congelar todas as camadas de atenção", "Partilhar a mesma máscara entre treino e teste", "A matriz da projeção para o vocabulário usa os pesos da tabela de tokens, poupando Vd parâmetros."],
-        ["Com V=2090 e d=128, quantos parâmetros tem a tabela de tokens?", "267 520", "2 218", "16 384", "Vd=2090×128=267 520."],
-        ["Qual é a principal limitação de um baseline bigram face ao GPT?", "O bigram condiciona-se só no token atual", "O bigram tem necessariamente mais contexto", "O bigram usa GRPO para gerar tokens", "O GPT pode usar o prefixo dentro da janela de contexto; o bigram olha apenas um token."],
-        ["Menor perplexidade no pré-treino garante melhores respostas a instruções?", "Não; mede previsão de tokens nesse conjunto, não alinhamento a instruções", "Sim, por definição de perplexidade", "Sim, se houver weight tying", "A adequação a instruções precisa de avaliação própria e, muitas vezes, treino adicional."]
+        [
+          "Que arquitetura caracteriza o mini-GPT apresentado?",
+          "Decoder-only autoregressivo",
+          "Encoder-only bidirecional sem máscara",
+          "Um perceptron de camada única",
+          "O modelo prevê o próximo token a partir do prefixo com atenção causal."
+        ],
+        [
+          "Na frase de entrada 'Once upon a time', qual é um alvo deslocado um token?",
+          "'upon a time there'",
+          "'Once upon a time'",
+          "'time Once upon a'",
+          "No pré-treino autoregressivo, cada posição tenta prever o token seguinte."
+        ],
+        [
+          "Porque o treino de GPT pode calcular perdas de várias posições em paralelo?",
+          "A máscara causal preserva a restrição de prefixo em todas as posições",
+          "Porque o modelo vê os alvos futuros como entrada livre",
+          "Porque não usa atenção",
+          "A matriz causal impede fuga de futuro apesar do cálculo matricial paralelo."
+        ],
+        [
+          "Como se calcula a perplexidade a partir da cross-entropy média L com log natural?",
+          "exp(L)",
+          "ln(L)",
+          "1−L",
+          "Perplexidade é e elevado à loss média por token."
+        ],
+        [
+          "Se o modelo prevê uniformemente entre V tokens, qual é a perplexidade?",
+          "V",
+          "1/V",
+          "0",
+          "Uma distribuição uniforme tem loss ln(V), logo PPL=exp(ln V)=V."
+        ],
+        [
+          "Que comparação de perplexidade é mais interpretável?",
+          "Modelos avaliados nos mesmos alvos com a mesma tokenização",
+          "Modelos avaliados em vocabulários e corpora totalmente diferentes sem ajuste",
+          "Apenas modelos com número idêntico de heads",
+          "A unidade token depende do tokenizer; mudar a tokenização altera a escala da perplexidade."
+        ],
+        [
+          "O que significa weight tying na head de saída do GPT?",
+          "Reutilizar os pesos da tabela de embeddings de tokens",
+          "Congelar todas as camadas de atenção",
+          "Partilhar a mesma máscara entre treino e teste",
+          "A matriz da projeção para o vocabulário usa os pesos da tabela de tokens, poupando Vd parâmetros."
+        ],
+        [
+          "Com V=2090 e d=128, quantos parâmetros tem a tabela de tokens?",
+          "267 520",
+          "2 218",
+          "16 384",
+          "Vd=2090×128=267 520."
+        ],
+        [
+          "Qual é a principal limitação de um baseline bigram face ao GPT?",
+          "O bigram condiciona-se só no token atual",
+          "O bigram tem necessariamente mais contexto",
+          "O bigram usa GRPO para gerar tokens",
+          "O GPT pode usar o prefixo dentro da janela de contexto; o bigram olha apenas um token."
+        ],
+        [
+          "Menor perplexidade no pré-treino garante melhores respostas a instruções?",
+          "Não; mede previsão de tokens nesse conjunto, não alinhamento a instruções",
+          "Sim, por definição de perplexidade",
+          "Sim, se houver weight tying",
+          "A adequação a instruções precisa de avaliação própria e, muitas vezes, treino adicional."
+        ]
       ]
     },
     {
       "name": "Geração, SFT e LoRA",
       "source": "P6_MiniGPT; Cérebro/Cadeiras/APR/03",
       "questions": [
-        ["Na geração autoregressiva, que logits são usados para escolher o próximo token?", "Os logits da última posição do prefixo", "A média dos logits de todos os batches", "Apenas os logits da primeira posição do treino", "A última posição contém a distribuição para o token seguinte ao prefixo atual."],
-        ["O que faz temperatura 0<τ<1 aos logits antes da softmax?", "Concentra a distribuição nas opções mais prováveis", "Torna a distribuição sempre uniforme", "Impede a existência de <eos>", "Dividir por temperatura menor que 1 amplifica diferenças entre logits."],
-        ["Como deve ser tratado greedy decoding quando se usa a convenção τ=0?", "Escolher argmax separadamente, sem dividir por zero", "Calcular softmax de z/0", "Escolher sempre o token menos provável", "Temperatura zero representa uma decisão determinística e requer um ramo próprio."],
-        ["Qual é a diferença entre top-k e top-p?", "Top-k fixa o número de candidatos; top-p usa massa acumulada de probabilidade", "Top-k fixa a massa; top-p fixa sempre k tokens", "Ambos escolhem obrigatoriamente o token mais provável", "Os dois métodos filtram candidatos antes de amostrar, usando critérios diferentes."],
-        ["No top-p, o token que faz ultrapassar o limiar acumulado é mantido?", "Sim", "Não, é sempre descartado", "Só quando é <pad>", "O conjunto é o menor prefixo ordenado cuja massa acumulada atinge ou ultrapassa p."],
-        ["O que distingue SFT do pré-treino geral de próximo token?", "SFT usa exemplos de instrução e resposta e otimiza os alvos da resposta", "SFT remove sempre a máscara causal", "SFT substitui embeddings por Q-values", "O prompt condiciona a resposta, mas a loss supervisionada incide nos tokens de resposta."],
-        ["Na loss de SFT descrita, que tokens são incluídos na média?", "Alvos válidos da resposta, incluindo <eos>", "Todos os tokens do prompt e do padding", "Apenas o primeiro token da instrução", "A máscara da loss seleciona a resposta e ignora prompt e padding."],
-        ["Ao deslocar os ids para previsão do próximo token em SFT, o que se faz à máscara da loss?", "Desloca-se também para ficar alinhada com os alvos", "Mantém-se sempre sem alteração", "Inverte-se 0 por 1 em todas as posições", "A máscara deve referir-se ao token que está a ser previsto, não ao token de entrada anterior."],
-        ["Qual é a ideia central de LoRA?", "Congelar a matriz original e aprender uma atualização de baixo rank", "Treinar todos os pesos de origem desde zero", "Substituir atenção por Q-learning tabular", "W=W0+(α/r)BA permite adaptar com menos parâmetros treináveis."],
-        ["Para W com entrada d_in e saída d_out, quantos parâmetros adicionais tem LoRA de rank r?", "r(d_in+d_out)", "d_in×d_out×r", "r² apenas", "A tem r×d_in elementos e B tem d_out×r; somam r(d_in+d_out)."]
+        [
+          "Na geração autoregressiva, que logits são usados para escolher o próximo token?",
+          "Os logits da última posição do prefixo",
+          "A média dos logits de todos os batches",
+          "Apenas os logits da primeira posição do treino",
+          "A última posição contém a distribuição para o token seguinte ao prefixo atual."
+        ],
+        [
+          "O que faz temperatura 0<τ<1 aos logits antes da softmax?",
+          "Concentra a distribuição nas opções mais prováveis",
+          "Torna a distribuição sempre uniforme",
+          "Impede a existência de <eos>",
+          "Dividir por temperatura menor que 1 amplifica diferenças entre logits."
+        ],
+        [
+          "Como deve ser tratado greedy decoding quando se usa a convenção τ=0?",
+          "Escolher argmax separadamente, sem dividir por zero",
+          "Calcular softmax de z/0",
+          "Escolher sempre o token menos provável",
+          "Temperatura zero representa uma decisão determinística e requer um ramo próprio."
+        ],
+        [
+          "Qual é a diferença entre top-k e top-p?",
+          "Top-k fixa o número de candidatos; top-p usa massa acumulada de probabilidade",
+          "Top-k fixa a massa; top-p fixa sempre k tokens",
+          "Ambos escolhem obrigatoriamente o token mais provável",
+          "Os dois métodos filtram candidatos antes de amostrar, usando critérios diferentes."
+        ],
+        [
+          "No top-p, o token que faz ultrapassar o limiar acumulado é mantido?",
+          "Sim",
+          "Não, é sempre descartado",
+          "Só quando é <pad>",
+          "O conjunto é o menor prefixo ordenado cuja massa acumulada atinge ou ultrapassa p."
+        ],
+        [
+          "O que distingue SFT do pré-treino geral de próximo token?",
+          "SFT usa exemplos de instrução e resposta e otimiza os alvos da resposta",
+          "SFT remove sempre a máscara causal",
+          "SFT substitui embeddings por Q-values",
+          "O prompt condiciona a resposta, mas a loss supervisionada incide nos tokens de resposta."
+        ],
+        [
+          "Na loss de SFT descrita, que tokens são incluídos na média?",
+          "Alvos válidos da resposta, incluindo <eos>",
+          "Todos os tokens do prompt e do padding",
+          "Apenas o primeiro token da instrução",
+          "A máscara da loss seleciona a resposta e ignora prompt e padding."
+        ],
+        [
+          "Ao deslocar os ids para previsão do próximo token em SFT, o que se faz à máscara da loss?",
+          "Desloca-se também para ficar alinhada com os alvos",
+          "Mantém-se sempre sem alteração",
+          "Inverte-se 0 por 1 em todas as posições",
+          "A máscara deve referir-se ao token que está a ser previsto, não ao token de entrada anterior."
+        ],
+        [
+          "Qual é a ideia central de LoRA?",
+          "Congelar a matriz original e aprender uma atualização de baixo rank",
+          "Treinar todos os pesos de origem desde zero",
+          "Substituir atenção por Q-learning tabular",
+          "W=W0+(α/r)BA permite adaptar com menos parâmetros treináveis."
+        ],
+        [
+          "Para W com entrada d_in e saída d_out, quantos parâmetros adicionais tem LoRA de rank r?",
+          "r(d_in+d_out)",
+          "d_in×d_out×r",
+          "r² apenas",
+          "A tem r×d_in elementos e B tem d_out×r; somam r(d_in+d_out)."
+        ]
       ]
     },
     {
       "name": "MDP, Q-learning e SARSA",
       "source": "P7_RL; Cérebro/Cadeiras/APR/04",
       "questions": [
-        ["Que componentes definem um processo de decisão de Markov?", "Estados, ações, transições, recompensas e desconto", "Apenas matriz de confusão e accuracy", "Só tokens e embeddings", "Um MDP modela como ações alteram estados e geram recompensas ao longo do tempo."],
-        ["No TextWorld das notas, porque o estado deve incluir sala e posse da chave?", "Porque a possibilidade de abrir a porta depende da chave", "Porque a chave é sempre a recompensa", "Porque a sala nunca muda", "Só a sala não contém informação suficiente para prever transições relevantes."],
-        ["Para recompensas [0,0,1] e γ=0,9, qual é o retorno no primeiro passo?", "0,81", "0,9", "1,0", "G0=0+0,9×0+0,9²×1=0,81."],
-        ["O que representa Q^π(s,a)?", "Retorno esperado ao tomar a em s e seguir depois a política π", "Recompensa imediata fixa de todas as ações", "Probabilidade de o estado nunca mudar", "Q é um valor de estado–ação associado ao retorno futuro esperado."],
-        ["Qual é o alvo de Q-learning numa transição não terminal?", "r+γ max_a' Q(s',a')", "r apenas, sempre", "Q(s,a) sem nova informação", "O alvo combina recompensa imediata com a melhor estimativa futura no próximo estado."],
-        ["Numa transição terminal, qual é o alvo Q-learning?", "Apenas a recompensa r", "r+γ max_a' Q(s',a')", "Sempre zero, mesmo que r não seja zero", "Num estado terminal não há valor futuro para bootstrap."],
-        ["Com Q antigo=0, alvo y=1 e α=0,5, qual é o novo Q?", "0,5", "1,5", "−0,5", "Q novo=Q+α(y−Q)=0+0,5×1=0,5."],
-        ["Com uma única ação greedy entre 4 ações e ε=0,2, qual é a probabilidade dessa ação em ε-greedy?", "0,85", "0,80", "0,20", "P(greedy)=1−ε+ε/4=0,8+0,05=0,85."],
-        ["Porque Q-learning é considerado off-policy?", "Atualiza para a melhor ação estimada mesmo que a política de recolha explore", "Só aprende com ações greedy realmente tomadas", "Precisa de modelo completo de transições", "O alvo usa max Q no estado seguinte, independentemente da ação de exploração escolhida."],
-        ["O que distingue o alvo SARSA do alvo Q-learning?", "SARSA usa Q(s',a') da ação realmente escolhida", "SARSA ignora a recompensa imediata", "SARSA usa sempre max_a' Q(s',a')", "SARSA é on-policy porque incorpora a próxima ação da política de comportamento."],
-        ["Qual é a diferença entre terminated e truncated no tratamento do notebook P7?", "Terminated elimina bootstrap; truncated por limite pode manter valor de continuação", "Ambos eliminam sempre o valor futuro sem exceções", "Truncated significa que foi atingido um estado final da tarefa", "A interrupção por limite de tempo não é necessariamente uma terminação do MDP."],
-        ["O que exige value iteration que Q-learning tabular não exige?", "Um modelo das transições e recompensas para atualizar valores esperados", "Uma rede neuronal com target network", "Um corpus de texto tokenizado", "Value iteration usa as dinâmicas conhecidas; Q-learning aprende a partir de transições observadas."]
+        [
+          "Que componentes definem um processo de decisão de Markov?",
+          "Estados, ações, transições, recompensas e desconto",
+          "Apenas matriz de confusão e accuracy",
+          "Só tokens e embeddings",
+          "Um MDP modela como ações alteram estados e geram recompensas ao longo do tempo."
+        ],
+        [
+          "No TextWorld das notas, porque o estado deve incluir sala e posse da chave?",
+          "Porque a possibilidade de abrir a porta depende da chave",
+          "Porque a chave é sempre a recompensa",
+          "Porque a sala nunca muda",
+          "Só a sala não contém informação suficiente para prever transições relevantes."
+        ],
+        [
+          "Para recompensas [0,0,1] e γ=0,9, qual é o retorno no primeiro passo?",
+          "0,81",
+          "0,9",
+          "1,0",
+          "G0=0+0,9×0+0,9²×1=0,81."
+        ],
+        [
+          "O que representa Q^π(s,a)?",
+          "Retorno esperado ao tomar a em s e seguir depois a política π",
+          "Recompensa imediata fixa de todas as ações",
+          "Probabilidade de o estado nunca mudar",
+          "Q é um valor de estado–ação associado ao retorno futuro esperado."
+        ],
+        [
+          "Qual é o alvo de Q-learning numa transição não terminal?",
+          "r+γ max_a' Q(s',a')",
+          "r apenas, sempre",
+          "Q(s,a) sem nova informação",
+          "O alvo combina recompensa imediata com a melhor estimativa futura no próximo estado."
+        ],
+        [
+          "Numa transição terminal, qual é o alvo Q-learning?",
+          "Apenas a recompensa r",
+          "r+γ max_a' Q(s',a')",
+          "Sempre zero, mesmo que r não seja zero",
+          "Num estado terminal não há valor futuro para bootstrap."
+        ],
+        [
+          "Com Q antigo=0, alvo y=1 e α=0,5, qual é o novo Q?",
+          "0,5",
+          "1,5",
+          "−0,5",
+          "Q novo=Q+α(y−Q)=0+0,5×1=0,5."
+        ],
+        [
+          "Com uma única ação greedy entre 4 ações e ε=0,2, qual é a probabilidade dessa ação em ε-greedy?",
+          "0,85",
+          "0,80",
+          "0,20",
+          "P(greedy)=1−ε+ε/4=0,8+0,05=0,85."
+        ],
+        [
+          "Porque Q-learning é considerado off-policy?",
+          "Atualiza para a melhor ação estimada mesmo que a política de recolha explore",
+          "Só aprende com ações greedy realmente tomadas",
+          "Precisa de modelo completo de transições",
+          "O alvo usa max Q no estado seguinte, independentemente da ação de exploração escolhida."
+        ],
+        [
+          "O que distingue o alvo SARSA do alvo Q-learning?",
+          "SARSA usa Q(s',a') da ação realmente escolhida",
+          "SARSA ignora a recompensa imediata",
+          "SARSA usa sempre max_a' Q(s',a')",
+          "SARSA é on-policy porque incorpora a próxima ação da política de comportamento."
+        ],
+        [
+          "Qual é a diferença entre terminated e truncated no tratamento do notebook P7?",
+          "Terminated elimina bootstrap; truncated por limite pode manter valor de continuação",
+          "Ambos eliminam sempre o valor futuro sem exceções",
+          "Truncated significa que foi atingido um estado final da tarefa",
+          "A interrupção por limite de tempo não é necessariamente uma terminação do MDP."
+        ],
+        [
+          "O que exige value iteration que Q-learning tabular não exige?",
+          "Um modelo das transições e recompensas para atualizar valores esperados",
+          "Uma rede neuronal com target network",
+          "Um corpus de texto tokenizado",
+          "Value iteration usa as dinâmicas conhecidas; Q-learning aprende a partir de transições observadas."
+        ]
       ]
     },
     {
       "name": "DQN e métodos de política",
       "source": "P7_RL; Cérebro/Cadeiras/APR/04",
       "questions": [
-        ["O que aproxima a rede de um DQN?", "Valores Q(s,a) para ações possíveis", "Apenas o número de episódios", "Os embeddings GloVe de cada palavra", "A rede substitui a tabela Q por uma função parametrizada pelos pesos θ."],
-        ["Para que serve o replay buffer em DQN?", "Guardar e reutilizar transições em batches menos correlacionados", "Guardar só a última ação greedy", "Eliminar a necessidade de recompensas", "A amostragem de experiências passadas reduz correlação temporal e melhora o uso de dados."],
-        ["Qual é a função da target network em DQN?", "Fornecer alvos relativamente estáveis entre sincronizações", "Escolher classes por BLEU", "Aplicar dropout apenas no teste", "A rede-alvo fica congelada durante intervalos e estabiliza o bootstrap."],
-        ["Por onde deve passar o gradiente da loss DQN?", "Pela estimativa Q(s,a;θ) da rede online", "Pelo alvo y calculado sem gradiente", "Pela recompensa observada como parâmetro", "O alvo é tratado como constante; a rede online é ajustada para o aproximar."],
-        ["No Double DQN, quem escolhe a ação e quem a avalia no próximo estado?", "A rede online escolhe; a target avalia", "A target escolhe e avalia sempre sozinha", "Uma política aleatória escolhe; a recompensa avalia", "Separar seleção e avaliação ajuda a reduzir a sobrestimação pelo máximo."],
-        ["O que aprende diretamente REINFORCE?", "Uma política probabilística π(a|s)", "Só uma tabela de estados sem ações", "A matriz de embeddings de um tokenizer BPE", "REINFORCE é um método de gradiente de política, não de aproximação direta de Q-values."],
-        ["Para recompensas [0,0,1] e γ=0,9, quais são os retornos nos três passos?", "[0,81; 0,9; 1]", "[0; 0; 1]", "[1; 0,9; 0,81]", "Calculam-se de trás para a frente: 1, 0,9 e 0,81, apresentados na ordem temporal."],
-        ["Qual é o efeito de uma vantagem positiva na loss REINFORCE?", "Aumentar a probabilidade da ação amostrada ao minimizar a loss", "Tornar a ação impossível", "Apagar a recompensa do episódio", "O termo −log π(a|s)×vantagem favorece ações com retorno acima da baseline."],
-        ["Para que serve uma baseline em métodos de gradiente de política?", "Reduzir variância da estimativa de gradiente sem depender da ação atual", "Substituir o ambiente por uma matriz de confusão", "Garantir recompensa sempre positiva", "Subtrair uma referência de valor ajuda a distinguir resultados acima e abaixo do esperado."],
-        ["Que componentes combina actor–critic?", "Uma política actor e uma estimativa de valor critic", "Dois classificadores CNN sem recompensa", "Uma tabela BPE e uma tabela GloVe", "O actor escolhe ações; o critic fornece uma avaliação que pode ajudar a estimar vantagens."]
+        [
+          "O que aproxima a rede de um DQN?",
+          "Valores Q(s,a) para ações possíveis",
+          "Apenas o número de episódios",
+          "Os embeddings GloVe de cada palavra",
+          "A rede substitui a tabela Q por uma função parametrizada pelos pesos θ."
+        ],
+        [
+          "Para que serve o replay buffer em DQN?",
+          "Guardar e reutilizar transições em batches menos correlacionados",
+          "Guardar só a última ação greedy",
+          "Eliminar a necessidade de recompensas",
+          "A amostragem de experiências passadas reduz correlação temporal e melhora o uso de dados."
+        ],
+        [
+          "Qual é a função da target network em DQN?",
+          "Fornecer alvos relativamente estáveis entre sincronizações",
+          "Escolher classes por BLEU",
+          "Aplicar dropout apenas no teste",
+          "A rede-alvo fica congelada durante intervalos e estabiliza o bootstrap."
+        ],
+        [
+          "Por onde deve passar o gradiente da loss DQN?",
+          "Pela estimativa Q(s,a;θ) da rede online",
+          "Pelo alvo y calculado sem gradiente",
+          "Pela recompensa observada como parâmetro",
+          "O alvo é tratado como constante; a rede online é ajustada para o aproximar."
+        ],
+        [
+          "No Double DQN, quem escolhe a ação e quem a avalia no próximo estado?",
+          "A rede online escolhe; a target avalia",
+          "A target escolhe e avalia sempre sozinha",
+          "Uma política aleatória escolhe; a recompensa avalia",
+          "Separar seleção e avaliação ajuda a reduzir a sobrestimação pelo máximo."
+        ],
+        [
+          "O que aprende diretamente REINFORCE?",
+          "Uma política probabilística π(a|s)",
+          "Só uma tabela de estados sem ações",
+          "A matriz de embeddings de um tokenizer BPE",
+          "REINFORCE é um método de gradiente de política, não de aproximação direta de Q-values."
+        ],
+        [
+          "Para recompensas [0,0,1] e γ=0,9, quais são os retornos nos três passos?",
+          "[0,81; 0,9; 1]",
+          "[0; 0; 1]",
+          "[1; 0,9; 0,81]",
+          "Calculam-se de trás para a frente: 1, 0,9 e 0,81, apresentados na ordem temporal."
+        ],
+        [
+          "Qual é o efeito de uma vantagem positiva na loss REINFORCE?",
+          "Aumentar a probabilidade da ação amostrada ao minimizar a loss",
+          "Tornar a ação impossível",
+          "Apagar a recompensa do episódio",
+          "O termo −log π(a|s)×vantagem favorece ações com retorno acima da baseline."
+        ],
+        [
+          "Para que serve uma baseline em métodos de gradiente de política?",
+          "Reduzir variância da estimativa de gradiente sem depender da ação atual",
+          "Substituir o ambiente por uma matriz de confusão",
+          "Garantir recompensa sempre positiva",
+          "Subtrair uma referência de valor ajuda a distinguir resultados acima e abaixo do esperado."
+        ],
+        [
+          "Que componentes combina actor–critic?",
+          "Uma política actor e uma estimativa de valor critic",
+          "Dois classificadores CNN sem recompensa",
+          "Uma tabela BPE e uma tabela GloVe",
+          "O actor escolhe ações; o critic fornece uma avaliação que pode ajudar a estimar vantagens."
+        ]
       ]
     },
     {
       "name": "GRPO e DPO para LLMs",
       "source": "P7_RL; Cérebro/Cadeiras/APR/04",
       "questions": [
-        ["No RL para LLM, o que corresponde a uma ação num passo de geração?", "Escolher o próximo token", "Escolher a matriz de confusão", "Alterar a frequência de amostragem do ECG", "O estado inclui prompt e prefixo gerado; a ação é o próximo token."],
-        ["No GRPO descrito, como se obtém a vantagem de cada resposta do grupo?", "Normalizando a recompensa pela média e desvio do grupo", "Usando sempre a recompensa bruta sem comparação", "Calculando BLEU entre duas respostas", "A_i=(r_i−média do grupo)/(desvio do grupo+ε)."],
-        ["Se as recompensas do grupo são [1,0,1,0], quais são aproximadamente as vantagens?", "[1,−1,1,−1]", "[0,0,0,0]", "[0,5;0,5;0,5;0,5]", "A média é 0,5 e o desvio populacional é 0,5, dando valores perto de ±1."],
-        ["Se todas as respostas do grupo recebem a mesma recompensa, como ficam as vantagens normalizadas?", "Zero para todas", "Infinito para todas", "Iguais à probabilidade da política", "Cada recompensa menos a média é zero; o estabilizador evita divisão por zero."],
-        ["O que representa π_old no objetivo clipped de GRPO/PPO?", "A política que gerou o batch de respostas", "O modelo de referência SFT usado apenas na penalização KL", "A política depois da próxima atualização", "O rácio compara a política atual com a política que recolheu as amostras."],
-        ["Qual é o efeito do clipping com vantagem positiva quando o rácio supera 1+ε?", "A parcela clipped deixa de recompensar mais esse aumento", "O rácio torna-se obrigatoriamente zero", "A resposta passa a ser padding", "A função mínimo limita a melhoria incentivada por aumentos demasiado grandes do rácio."],
-        ["Para que serve π_ref na loss de GRPO do material?", "Penalizar afastamento excessivo da política de referência", "Gerar as ações exploratórias do batch", "Calcular a matriz de confusão", "A referência SFT participa no termo de divergência, separado da política antiga."],
-        ["Porque uma recompensa por incluir uma palavra pedida pode ser insuficiente?", "O modelo pode inserir a palavra sem produzir uma boa história", "Porque nunca permite distinguir respostas", "Porque elimina automaticamente a necessidade de KL", "Uma regra fácil de medir pode ser explorada sem melhorar qualidade ou fluência."],
-        ["O que distingue DPO do GRPO descrito nas notas?", "DPO usa pares fixos de respostas preferida/rejeitada; GRPO recolhe grupos da política", "DPO exige sempre um critic e GRPO nunca usa política", "DPO é apenas um tokenizer", "DPO otimiza preferências offline; GRPO faz atualização online a partir de respostas amostradas."],
-        ["Na média da loss GRPO por token, quais posições são incluídas?", "Tokens reais da resposta, excluindo prompt e padding", "Todos os tokens do prompt e padding, mas nenhuma resposta", "Apenas o primeiro token do vocabulário", "A máscara da loss seleciona os tokens efetivos da resposta gerada."]
-      ]
-    },
-    {
-      "name": "NumPy, Pandas e avaliação",
-      "source": "APR00–APR01; P0a_numPy; P0b_Pandas; P1_Pipeline",
-      "questions": [
-        ["O que caracteriza um array NumPy comum?", "Elementos de tipo homogéneo organizados por dimensões", "Colunas heterogéneas com índice textual obrigatório", "Apenas strings sem forma definida", "NumPy usa arrays numéricos de tipo uniforme e forma explícita."],
-        ["Qual é o resultado de multiplicar uma matriz (5,3) por uma matriz (3,2)?", "Uma matriz (5,2)", "Uma matriz (3,3)", "Uma matriz (5,3,2)", "As dimensões internas 3 coincidem e a saída retém as dimensões externas 5 e 2."],
-        ["Em Pandas, qual é a diferença entre loc e iloc?", "loc usa rótulos; iloc usa posições inteiras", "loc usa apenas posições; iloc apenas rótulos", "Ambos servem só para converter texto em números", "Os dois indexadores distinguem a seleção por nomes de índice da seleção por posição."],
-        ["O que significa broadcasting em NumPy?", "Aplicar operações entre arrays com formas compatíveis por expansão implícita de eixos", "Copiar sempre o array para todos os discos", "Converter obrigatoriamente cada array num DataFrame", "Uma dimensão de tamanho 1 pode ser expandida logicamente para combinar formas."],
-        ["Que estatística é preferível para imputar uma variável com outliers fortes?", "Mediana calculada no treino", "Máximo calculado no teste", "Média conjunta de treino e teste", "A mediana é robusta a extremos e deve ser estimada só no treino."],
-        ["Se TP=30 e FP=10, qual é a precisão positiva?", "0,75", "0,50", "0,90", "Precision=TP/(TP+FP)=30/40=0,75."],
-        ["Se TP=30, FP=10 e FN=10, qual é o F1?", "0,75", "0,60", "0,90", "F1=2TP/(2TP+FP+FN)=60/80=0,75."],
-        ["Porque é útil uma divisão estratificada num problema de classes desequilibradas?", "Preserva aproximadamente a proporção de classes nos conjuntos", "Garante que teste e treino contêm os mesmos registos", "Substitui a função de perda", "A estratificação ajuda a comparar conjuntos com distribuição de classes semelhante."],
-        ["O que tende a acontecer ao reduzir o limiar para prever a classe positiva?", "A sensibilidade pode subir e os falsos positivos também", "Todos os falsos positivos desaparecem", "A especificidade sobe obrigatoriamente", "Um limiar menor classifica mais exemplos como positivos, alterando o compromisso entre sensibilidade e especificidade."],
-        ["Qual destes exemplos é regressão, em vez de classificação?", "Prever uma temperatura contínua", "Prever se um ECG é normal ou AF", "Prever uma de três categorias discretas", "Regressão estima um valor contínuo; classificação escolhe classes."]
-      ]
-    },
-    {
-      "name": "Modelos profundos e transferência",
-      "source": "APR04–APR06; T3a.DeepModels; P3_DeepModels",
-      "questions": [
-        ["O que aprende um autoencoder profundo?", "Uma representação latente que permite reconstruir a entrada", "Apenas a etiqueta de cada amostra supervisionada", "Uma política ε-greedy", "O encoder comprime e o decoder reconstrói; o erro de reconstrução orienta o treino."],
-        ["Como se pode usar um autoencoder para detetar anomalias?", "Procurar entradas com erro de reconstrução elevado", "Escolher sempre a classe mais frequente", "Medir apenas a dimensão do batch", "Exemplos pouco semelhantes ao padrão aprendido podem ser reconstruídos pior."],
-        ["O que significa transfer learning?", "Reutilizar pesos de um modelo pré-treinado numa nova tarefa", "Treinar todos os modelos do zero com pesos iguais", "Transferir exemplos do teste para o treino", "A representação aprendida anteriormente serve como ponto de partida."],
-        ["Qual é a diferença entre usar um extrator congelado e fazer fine-tuning?", "No fine-tuning atualizam-se algumas camadas pré-treinadas", "No extrator congelado atualizam-se sempre todas as camadas", "Ambos exigem eliminar a camada de saída", "Um extrator congelado mantém os pesos base; fine-tuning adapta parte deles."],
-        ["O que faz batch normalization durante o treino?", "Normaliza ativações de um batch e aplica escala/deslocamento aprendidos", "Substitui a divisão treino/teste", "Escolhe o próximo token por top-p", "A camada usa estatísticas do batch no treino e parâmetros aprendidos para reescalar."],
-        ["Porque leaky ReLU pode ajudar face a ReLU comum?", "Mantém uma pequena inclinação para entradas negativas", "Limita todas as saídas exatamente a zero", "Elimina a necessidade de backpropagation", "Uma inclinação negativa pequena reduz o risco de unidades permanentemente inativas."],
-        ["Qual é uma prática correta de data augmentation?", "Criar variações de treino que preservem o significado do label", "Alterar aleatoriamente os labels", "Aplicar transformações usando o conjunto de teste para treinar", "As variações devem respeitar a tarefa e não contaminar a avaliação."],
-        ["Que técnica pode ajudar perante gradientes explosivos em redes profundas ou recorrentes?", "Gradient clipping", "Retirar todos os biases", "Aumentar sem limite a taxa de aprendizagem", "Limitar a norma dos gradientes evita atualizações com magnitudes excessivas."],
-        ["O que distingue parâmetros de hiperparâmetros?", "Pesos e biases são aprendidos; arquitetura e taxa de aprendizagem são escolhidas", "Ambos são sempre atualizados por backpropagation", "Hiperparâmetros são apenas métricas do teste", "Parâmetros pertencem ao modelo treinado; hiperparâmetros controlam a sua configuração e treino."],
-        ["Se erro de treino e validação são ambos altos, qual é uma hipótese plausível?", "Underfitting", "Overfitting inequívoco", "Data leakage obrigatória", "Desempenho fraco nos dois conjuntos pode indicar capacidade insuficiente ou treino inadequado."]
+        [
+          "No RL para LLM, o que corresponde a uma ação num passo de geração?",
+          "Escolher o próximo token",
+          "Escolher a matriz de confusão",
+          "Alterar a frequência de amostragem do ECG",
+          "O estado inclui prompt e prefixo gerado; a ação é o próximo token."
+        ],
+        [
+          "No GRPO descrito, como se obtém a vantagem de cada resposta do grupo?",
+          "Normalizando a recompensa pela média e desvio do grupo",
+          "Usando sempre a recompensa bruta sem comparação",
+          "Calculando BLEU entre duas respostas",
+          "A_i=(r_i−média do grupo)/(desvio do grupo+ε)."
+        ],
+        [
+          "Se as recompensas do grupo são [1,0,1,0], quais são aproximadamente as vantagens?",
+          "[1,−1,1,−1]",
+          "[0,0,0,0]",
+          "[0,5;0,5;0,5;0,5]",
+          "A média é 0,5 e o desvio populacional é 0,5, dando valores perto de ±1."
+        ],
+        [
+          "Se todas as respostas do grupo recebem a mesma recompensa, como ficam as vantagens normalizadas?",
+          "Zero para todas",
+          "Infinito para todas",
+          "Iguais à probabilidade da política",
+          "Cada recompensa menos a média é zero; o estabilizador evita divisão por zero."
+        ],
+        [
+          "O que representa π_old no objetivo clipped de GRPO/PPO?",
+          "A política que gerou o batch de respostas",
+          "O modelo de referência SFT usado apenas na penalização KL",
+          "A política depois da próxima atualização",
+          "O rácio compara a política atual com a política que recolheu as amostras."
+        ],
+        [
+          "Qual é o efeito do clipping com vantagem positiva quando o rácio supera 1+ε?",
+          "A parcela clipped deixa de recompensar mais esse aumento",
+          "O rácio torna-se obrigatoriamente zero",
+          "A resposta passa a ser padding",
+          "A função mínimo limita a melhoria incentivada por aumentos demasiado grandes do rácio."
+        ],
+        [
+          "Para que serve π_ref na loss de GRPO do material?",
+          "Penalizar afastamento excessivo da política de referência",
+          "Gerar as ações exploratórias do batch",
+          "Calcular a matriz de confusão",
+          "A referência SFT participa no termo de divergência, separado da política antiga."
+        ],
+        [
+          "Porque uma recompensa por incluir uma palavra pedida pode ser insuficiente?",
+          "O modelo pode inserir a palavra sem produzir uma boa história",
+          "Porque nunca permite distinguir respostas",
+          "Porque elimina automaticamente a necessidade de KL",
+          "Uma regra fácil de medir pode ser explorada sem melhorar qualidade ou fluência."
+        ],
+        [
+          "O que distingue DPO do GRPO descrito nas notas?",
+          "DPO usa pares fixos de respostas preferida/rejeitada; GRPO recolhe grupos da política",
+          "DPO exige sempre um critic e GRPO nunca usa política",
+          "DPO é apenas um tokenizer",
+          "DPO otimiza preferências offline; GRPO faz atualização online a partir de respostas amostradas."
+        ],
+        [
+          "Na média da loss GRPO por token, quais posições são incluídas?",
+          "Tokens reais da resposta, excluindo prompt e padding",
+          "Todos os tokens do prompt e padding, mas nenhuma resposta",
+          "Apenas o primeiro token do vocabulário",
+          "A máscara da loss seleciona os tokens efetivos da resposta gerada."
+        ]
       ]
     }
   ]
