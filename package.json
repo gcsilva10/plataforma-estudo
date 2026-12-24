@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seed:apr": "node scripts/import-apr.mjs",
+    "test": "node --test scripts/test-quiz.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.89.0",

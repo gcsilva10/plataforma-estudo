@@ -21,13 +21,14 @@ create table if not exists public.questions (
   subject_id uuid not null references public.subjects(id) on delete cascade,
   topic_id uuid references public.topics(id) on delete set null,
   prompt text not null check (length(trim(prompt)) between 5 and 5000),
-  options jsonb not null check (jsonb_typeof(options) = 'array' and jsonb_array_length(options) = 4),
-  correct_index integer not null check (correct_index between 0 and 3),
+  options jsonb not null check (jsonb_typeof(options) = 'array' and jsonb_array_length(options) = 3),
+  correct_index integer not null check (correct_index between 0 and 2),
   explanation text not null default '',
   created_at timestamptz not null default now()
 );
 
 create index if not exists questions_subject_idx on public.questions(subject_id);
+create unique index if not exists questions_subject_prompt_uidx on public.questions(subject_id, prompt);
 create index if not exists questions_topic_idx on public.questions(topic_id);
 create index if not exists topics_subject_idx on public.topics(subject_id);
 

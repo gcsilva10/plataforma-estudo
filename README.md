@@ -5,7 +5,7 @@ Plataforma pessoal de estudo com React, Vite, Three.js, GSAP, Lenis e Supabase. 
 ## Funcionalidades
 
 - Cadeiras, temas e perguntas guardados no Supabase.
-- Perguntas de escolha múltipla com quatro opções, resposta certa e explicação opcional.
+- Perguntas de escolha múltipla com três opções apresentadas por ordem aleatória, resposta certa e explicação opcional.
 - Exames aleatórios de 10 perguntas por cadeira ou tema.
 - Exames com perguntas mais erradas ou tentadas e nunca acertadas.
 - Aprovação com pelo menos 9 respostas certas.
@@ -30,7 +30,7 @@ Seleciona uma cadeira na Biblioteca e importa um ficheiro JSON neste formato:
 [
   {
     "prompt": "Qual é a resposta certa?",
-    "options": ["Opção A", "Opção B", "Opção C", "Opção D"],
+    "options": ["Opção A", "Opção B", "Opção C"],
     "correct_index": 0,
     "topic": "Nome de um tema já criado",
     "explanation": "Explicação opcional."
@@ -39,6 +39,21 @@ Seleciona uma cadeira na Biblioteca e importa um ficheiro JSON neste formato:
 ```
 
 `correct_index` começa em 0. Se o nome do tema não corresponder a um tema da cadeira, a pergunta é importada sem tema.
+
+## Banco APR
+
+O banco de APR está em [data/apr-bank.json](data/apr-bank.json), com perguntas derivadas dos materiais locais da cadeira. Cada tema tem pelo menos 10 perguntas. Para verificar o ficheiro e importá-lo sem criar duplicados:
+
+```bash
+npm run seed:apr -- --check
+npm run seed:apr -- --apply
+```
+
+Para atualizar a nota de perguntas no Obsidian a partir do mesmo banco:
+
+```bash
+node scripts/export-apr-obsidian.mjs "/caminho/do/cofre/Projetos/Atlas Estudo/Perguntas/APR.md"
+```
 
 ## Acesso
 
