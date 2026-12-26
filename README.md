@@ -5,7 +5,7 @@ Plataforma pessoal de estudo com React, Vite, Three.js, GSAP, Lenis e Supabase. 
 ## Funcionalidades
 
 - Cadeiras, temas e perguntas guardados no Supabase.
-- Perguntas de escolha múltipla com três opções apresentadas por ordem aleatória, resposta certa e explicação opcional.
+- Perguntas de escolha múltipla com três opções apresentadas por ordem aleatória, resposta certa e explicação obrigatória após a confirmação.
 - Exames aleatórios de 10 perguntas por cadeira ou tema.
 - Exames com perguntas mais erradas ou tentadas e nunca acertadas.
 - Aprovação com pelo menos 9 respostas certas.
@@ -33,7 +33,7 @@ Seleciona uma cadeira na Biblioteca e importa um ficheiro JSON neste formato:
     "options": ["Opção A", "Opção B", "Opção C"],
     "correct_index": 0,
     "topic": "Nome de um tema já criado",
-    "explanation": "Explicação opcional."
+    "explanation": "Justificação da resposta certa."
   }
 ]
 ```

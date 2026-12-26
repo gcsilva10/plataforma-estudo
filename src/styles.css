@@ -417,7 +417,28 @@ article > p {
 .option.wrong:before {
   background: #ac3a22;
 }
+.feedback strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.feedback .correct { color: #14744f }
+.feedback .incorrect { color: #ac3a22 }
+.feedback h3, .summary details h3 {
+  font-size: 1rem;
+  margin: 14px 0 4px;
+}
+.feedback p, .summary details h3 + p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
 .feedback {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  scroll-margin-top: 16px;
   animation: enter 0.42s;
   line-height: 1.55;
   margin-top: 22px;

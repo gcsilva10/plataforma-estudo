@@ -246,6 +246,19 @@ export default function App() {
   const current = exam[index]
   const selectedAnswer = answers[current?.id]
   const locked = index < confirmed
+  const feedbackRef = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (screen !== 'quiz' || !locked) return
+    const panel = feedbackRef.current
+    if (!panel) return
+    const bounds = panel.getBoundingClientRect()
+    if (bounds.bottom > window.innerHeight - 100 || bounds.top < 0) {
+      panel.scrollIntoView({
+        block: bounds.height > window.innerHeight - 100 ? 'start' : 'center',
+        behavior: reduced ? 'instant' : 'smooth',
+      })
+    }
+  }, [screen, index, locked])
   const hit = selectedAnswer === current?.correct_index
   const stats = subjectQuestions.map((q) => progress[q.id]).filter(Boolean)
   const total = stats.reduce((n, p) => n + p.correct + p.wrong, 0)
@@ -518,9 +531,14 @@ export default function App() {
                 </button>
               ))}
               {locked && (
-                <div role="status" className="feedback">
-                  <b>{hit ? 'Certo!' : 'Resposta incorreta.'}</b>{' '}
-                  {current.explanation}
+                <div role="status" ref={feedbackRef} className="feedback">
+                  <strong className={hit ? 'correct' : 'incorrect'}>
+                    {hit ? <Check /> : <X />}
+                    {hit ? 'Resposta certa' : 'Resposta incorreta'}
+                  </strong>
+                  {!hit && <p>A resposta certa é <b>{'ABC'[current.correct_index]}. {current.options[current.correct_index]}</b></p>}
+                  <h3>Explicação</h3>
+                  <p>{current.explanation}</p>
                 </div>
               )}
               <div className="bottom">
@@ -577,6 +595,7 @@ export default function App() {
                 <p>
                   Resposta certa <b>{q.options[q.correct_index]}</b>
                 </p>
+                <h3>Explicação</h3>
                 <p>{q.explanation}</p>
               </details>
             ))}
@@ -686,6 +705,8 @@ function Library({
           throw Error(
             `Pergunta ${i + 1} inválida. Verifica prompt, options e correct_index.`,
           )
+        if (typeof q.explanation !== 'string' || !q.explanation.trim())
+          throw Error(`Falta a explicação da pergunta ${i + 1} no campo explanation.`)
         const topic =
           typeof q.topic === 'string'
             ? topics.find(
@@ -698,7 +719,7 @@ function Library({
           prompt: q.prompt.trim(),
           options: q.options.map((o: string) => o.trim()),
           correct_index: q.correct_index,
-          explanation: typeof q.explanation === 'string' ? q.explanation : '',
+          explanation: q.explanation.trim(),
         }
       })
       const { error } = await supabase.from('questions').insert(rows)
@@ -915,8 +936,9 @@ function Library({
                   </div>
                 ))}
                 <label>
-                  Explicação (opcional)
+                  Explicação
                   <textarea
+                    required
                     value={explanation}
                     onChange={(e) => setExplanation(e.target.value)}
                     placeholder="Porque é esta a resposta certa?"
@@ -928,6 +950,7 @@ function Library({
                   disabled={
                     busy ||
                     !selected ||
+                    !explanation.trim() ||
                     prompt.trim().length < 5 ||
                     options.some((o) => !o.trim())
                   }
