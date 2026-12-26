@@ -3,7 +3,7 @@
   "code": "APR",
   "topics": [
     {
-      "name": "Embeddings e Word2vec",
+      "name": "Embeddings",
       "source": "P4_Embeddings; Cérebro/Cadeiras/APR/01",
       "questions": [
         [
@@ -75,13 +75,7 @@
           "Não pode ter mais de uma dimensão",
           "Precisa obrigatoriamente de uma imagem",
           "A representação estática não depende do contexto específico da frase."
-        ]
-      ]
-    },
-    {
-      "name": "GloVe, avaliação e BPE",
-      "source": "P4_Embeddings; Cérebro/Cadeiras/APR/01",
-      "questions": [
+        ],
         [
           "Que informação caracteriza o treino do GloVe?",
           "Contagens globais de coocorrência entre palavras",
@@ -151,11 +145,221 @@
           "Vocabulário menor e sequências sempre maiores",
           "Os tokens passam automaticamente a ser vetores contextuais",
           "Mais fusões juntam unidades; isso reduz tipicamente o número de tokens por frase e amplia o vocabulário."
+        ],
+        [
+          "Em «a b c d», quantos pares dirigidos produz skip-gram com raio fixo 1?",
+          "6",
+          "3",
+          "8",
+          "Cada uma das três vizinhanças adjacentes contribui nos dois sentidos."
+        ],
+        [
+          "Com raio uniforme de 1 a 4, qual a probabilidade de incluir um vizinho a distância 3?",
+          "1/2",
+          "1/4",
+          "3/4",
+          "Só os raios 3 e 4 alcançam essa posição."
+        ],
+        [
+          "Que janela tende a realçar relações sintáticas locais?",
+          "Raio 2",
+          "Raio 20",
+          "O documento inteiro",
+          "Os vizinhos imediatos dão pistas sobre a função gramatical."
+        ],
+        [
+          "Se uma palavra ocorre 16 vezes mais que outra, qual é a razão das probabilidades de ruído com expoente 3/4?",
+          "8",
+          "12",
+          "16",
+          "A normalização cancela-se na razão e 16 elevado a 3/4 vale 8."
+        ],
+        [
+          "Com t=0,001 e frequência relativa 0,016, qual a probabilidade de descarte na fórmula simplificada do P4?",
+          "75%",
+          "25%",
+          "6,25%",
+          "Calcula-se 1−√(0,001/0,016)=1−0,25."
+        ],
+        [
+          "Em SGNS com dois negativos e todos os produtos internos nulos, qual é a perda por par positivo?",
+          "3 ln 2",
+          "2 ln 2",
+          "ln 3",
+          "Cada um dos três termos contribui com −ln(0,5)."
+        ],
+        [
+          "Que alteração reduz a parcela da perda SGNS de um par negativo?",
+          "Diminuir o produto interno",
+          "Aumentar o produto interno",
+          "Aumentar o score do positivo sem mexer no negativo",
+          "A parcela −ln σ(−s) diminui quando s diminui."
+        ],
+        [
+          "Com K=5 negativos distintos, centro e contexto positivo distintos dos negativos, quantas linhas de embeddings participam num exemplo SGNS?",
+          "7",
+          "6",
+          "12",
+          "Há uma linha de entrada e seis linhas de saída."
+        ],
+        [
+          "No CBOW por média, que vetor resulta dos contextos (2,0) e (0,4)?",
+          "(1,2)",
+          "(2,4)",
+          "(0,0)",
+          "Somam-se os vetores e divide-se pelo número de contextos."
+        ],
+        [
+          "Quantos parâmetros tem GloVe com 500 palavras, dimensão 8 e um bias por palavra em cada tabela?",
+          "9 000",
+          "8 000",
+          "4 500",
+          "São duas tabelas de 500×(8+1)."
+        ],
+        [
+          "Se X=400 e x_max=100, quanto vale o peso f(X) do GloVe do P4?",
+          "1",
+          "4",
+          "2,83",
+          "A potência é limitada superiormente a 1."
+        ],
+        [
+          "Que previsão anula o erro de um par GloVe com X=e² e peso positivo?",
+          "2",
+          "e²",
+          "4",
+          "O alvo do produto interno somado aos biases é ln X."
+        ],
+        [
+          "Em «a b a», com raio 1 e contagem simétrica do P4, quanto vale X_ab?",
+          "2",
+          "1",
+          "4",
+          "Cada um dos dois pares adjacentes incrementa X_ab e X_ba uma vez."
+        ],
+        [
+          "Se a associação observada entre duas palavras é metade da esperada por independência, qual é a PPMI?",
+          "0",
+          "−ln 2",
+          "ln 2",
+          "O PMI é negativo e a PPMI trunca valores negativos em zero."
+        ],
+        [
+          "Que operação reduz a matriz PPMI a vetores densos no método do P4?",
+          "SVD truncada",
+          "Softmax por linha",
+          "Amostragem negativa",
+          "Mantêm-se as principais direções singulares e usam-se U_d Σ_d."
+        ],
+        [
+          "Qual é o cosseno entre (3,4) e (1,0)?",
+          "0,6",
+          "0,8",
+          "3",
+          "O produto interno é 3 e as normas são 5 e 1."
+        ],
+        [
+          "Que medida compara a ordenação de semelhanças com avaliações humanas?",
+          "Correlação de Spearman",
+          "Cobertura do vocabulário",
+          "Precisão de analogias",
+          "Spearman compara os postos atribuídos aos pares."
+        ],
+        [
+          "Em 80 analogias, 60 são avaliáveis e 45 estão certas. Quais são a accuracy e a cobertura, respetivamente?",
+          "75% e 75%",
+          "56,25% e 75%",
+          "75% e 56,25%",
+          "A accuracy usa 45/60 e a cobertura usa 60/80."
+        ],
+        [
+          "Porque podem «bom» e «mau» ter cosseno elevado?",
+          "Ocorrem em contextos semelhantes",
+          "O cosseno mede polaridade diretamente",
+          "Os seus ids são consecutivos",
+          "Antónimos podem ocupar as mesmas posições sintáticas."
+        ],
+        [
+          "Como pode o FastText representar uma palavra fora do vocabulário?",
+          "Combinando vetores de n-gramas de caracteres conhecidos",
+          "Selecionando a linha da palavra ausente",
+          "Recalculando o id pela frequência",
+          "As subunidades partilhadas permitem compor um vetor novo."
+        ],
+        [
+          "No BPE, «ab» ocorre 5 vezes e «ac» 3 vezes. Sem contar o fim de palavra, qual é o par mais frequente?",
+          "a+b",
+          "a+c",
+          "b+c",
+          "As contagens de pares adjacentes são ponderadas pela frequência de cada palavra."
+        ],
+        [
+          "Ao fundir a+a da esquerda para a direita em «a a a», que símbolos ficam?",
+          "aa · a",
+          "aa · aa",
+          "aaa",
+          "Uma fusão usa duas posições sem sobreposição."
+        ],
+        [
+          "Que comparação isola melhor o efeito do algoritmo entre SGNS e GloVe?",
+          "Mesmo corpus, dimensão e avaliação",
+          "GloVe com mais dados e o dobro da dimensão",
+          "Um corpus distinto para cada algoritmo",
+          "Controlar dados e dimensão reduz fatores de confusão."
+        ],
+        [
+          "Que conclusão é segura após projetar embeddings em duas dimensões com PCA?",
+          "As distâncias podem ter sido distorcidas",
+          "Todos os cossenos ficam preservados",
+          "A vizinhança original fica garantida",
+          "A projeção descarta componentes que podem distinguir os vetores."
+        ],
+        [
+          "Remover uma direção de género garante que o embedding ficou livre de estereótipos?",
+          "Não, outras direções podem reter associações",
+          "Sim, se os vetores forem unitários",
+          "Sim, desde que se use PCA",
+          "O viés aprendido pode estar distribuído por várias dimensões."
+        ],
+        [
+          "O que acontece se dois vetores não nulos forem multiplicados por fatores positivos diferentes?",
+          "O cosseno mantém-se",
+          "O cosseno duplica",
+          "O cosseno passa a zero",
+          "O numerador e o denominador são multiplicados pelo mesmo produto de fatores."
+        ],
+        [
+          "Com o mesmo K e d, duplicar V afeta como o custo por par SGNS, ignorando a preparação do amostrador?",
+          "Mantém aproximadamente o custo dos produtos internos",
+          "Duplica os produtos internos por par",
+          "Quadruplica os produtos internos por par",
+          "Continuam a avaliar-se um positivo e K negativos."
+        ],
+        [
+          "Num vocabulário de 10 000 palavras e dimensão 50, quantos pesos há nas duas tabelas SGNS?",
+          "1 000 000",
+          "500 000",
+          "100 000",
+          "Cada tabela contém 10 000×50 pesos."
+        ],
+        [
+          "No BPE do P4, que função tem </w>?",
+          "Assinalar o fim de uma palavra",
+          "Assinalar o fim de uma frase",
+          "Substituir caracteres ausentes",
+          "O marcador distingue unidades finais das internas e pode participar em fusões."
+        ],
+        [
+          "Para comparar os sentidos de «manga» em duas frases, que representação varia com as palavras vizinhas?",
+          "Embedding contextual por ocorrência",
+          "Vetor estático da palavra",
+          "One-hot do mesmo id",
+          "O encoder contextual incorpora informação dos tokens circundantes."
         ]
       ]
     },
     {
-      "name": "Seq2Seq e atenção",
+      "name": "Seq2Seq",
       "source": "P5_Seq2Seq; Cérebro/Cadeiras/APR/02",
       "questions": [
         [
@@ -227,13 +431,7 @@
           "O contexto torna-se exatamente a query",
           "Os pesos ficam uniformes sem problema",
           "Cada linha da atenção precisa de pelo menos uma posição válida."
-        ]
-      ]
-    },
-    {
-      "name": "Tradução, decoding e BLEU",
-      "source": "P5_Seq2Seq; Cérebro/Cadeiras/APR/02",
-      "questions": [
+        ],
         [
           "O que entra no decoder durante teacher forcing no treino?",
           "O token correto anterior",
@@ -303,11 +501,221 @@
           "1, porque a candidata é mais curta",
           "exp(0,25), aproximadamente 1,284",
           "Como c<r, BP=exp(1−r/c)=exp(1−5/4)=exp(−0,25)."
+        ],
+        [
+          "Num encoder aditivo h_t=h_anterior+x_t, com h₀=0 e entradas 2, −1 e 4, que contexto sai no fim?",
+          "5",
+          "4",
+          "7",
+          "O estado final acumula 2−1+4."
+        ],
+        [
+          "Sem atenção, que estado inicializa o decoder GRU no modelo base do P5?",
+          "Último estado válido do encoder",
+          "Primeiro embedding da origem",
+          "Média dos logits do alvo",
+          "O último estado válido resume a origem e inicializa a recorrência de saída."
+        ],
+        [
+          "No primeiro passo de inferência, que símbolo inicia a tradução no P5?",
+          "<bos>",
+          "<eos>",
+          "<pad>",
+          "O marcador de início fornece a primeira entrada ao decoder."
+        ],
+        [
+          "Num batch com alvos de comprimentos 3 e 5, incluindo EOS, quantos tokens contam para a loss sem padding?",
+          "8",
+          "10",
+          "6",
+          "Somam-se os comprimentos reais, incluindo os dois marcadores finais."
+        ],
+        [
+          "Com probabilidades 0,5 e 0,125 para dois alvos válidos, qual a perda média em nats?",
+          "ln 4",
+          "ln 16",
+          "ln 2",
+          "A média de −ln(0,5) e −ln(0,125) é ln 4."
+        ],
+        [
+          "Porque se deve ignorar o padding também no encoder recorrente?",
+          "Passos artificiais podem alterar o estado final",
+          "O padding altera o número de parâmetros",
+          "A GRU exige frases de uma só palavra",
+          "Mesmo uma entrada nula pode alterar o estado recorrente."
+        ],
+        [
+          "Com q=(1,2) e k=(3,−1), qual é o score dot sem escala?",
+          "1",
+          "5",
+          "−1",
+          "O produto interno vale 1×3+2×(−1)."
+        ],
+        [
+          "Se q·k=12 e d=16, quanto vale o score escalado?",
+          "3",
+          "0,75",
+          "6",
+          "Divide-se 12 por √16."
+        ],
+        [
+          "Com três scores iguais e o último mascarado, que pesos obténs?",
+          "[0,5; 0,5; 0]",
+          "[1/3; 1/3; 1/3]",
+          "[1/3; 1/3; 0]",
+          "A normalização distribui toda a massa pelas duas posições válidas."
+        ],
+        [
+          "Com pesos 0,25 e 0,75 e values (4,0) e (0,8), qual é o contexto?",
+          "(1,6)",
+          "(3,2)",
+          "(2,4)",
+          "A soma ponderada vale 0,25×(4,0)+0,75×(0,8)."
+        ],
+        [
+          "Que score aprende uma matriz entre a query e a key em qᵀWk?",
+          "General",
+          "Dot simples",
+          "Scaled dot sem projeções",
+          "A matriz treinável define uma forma bilinear."
+        ],
+        [
+          "Qual das expressões corresponde a atenção aditiva?",
+          "vᵀ tanh(Wq+Uk)",
+          "qᵀk",
+          "qᵀk/√d",
+          "As projeções somam-se antes da não linearidade e da projeção escalar."
+        ],
+        [
+          "Na matriz de alinhamento do P5, com 6 tokens gerados e 9 de origem, qual é a forma por frase?",
+          "6×9",
+          "9×6",
+          "6×6",
+          "Cada linha representa um passo de saída e cada coluna uma posição de origem."
+        ],
+        [
+          "Para multiplicar uma query (B,d) por keys (B,S,d) elemento a elemento, que forma permite difusão no eixo S?",
+          "(B,1,d)",
+          "(B,d,1)",
+          "(1,B,d)",
+          "O eixo unitário intermédio replica a consulta pelas posições de origem."
+        ],
+        [
+          "Que informação adicional passa ao passo seguinte com input feeding no P5?",
+          "Combinação transformada do estado e contexto",
+          "Apenas o comprimento da origem",
+          "O próximo token correto na inferência",
+          "O vetor que incorpora a atenção anterior volta a alimentar o decoder."
+        ],
+        [
+          "Se a probabilidade de teacher forcing desce linearmente de 1 para 0 em 20 intervalos, quanto vale após 15?",
+          "0,25",
+          "0,75",
+          "0,15",
+          "A probabilidade é 1−15/20."
+        ],
+        [
+          "Uma hipótese tem probabilidades condicionais 0,8 e 0,4 e outra 0,6 e 0,6. Qual vence pelo produto?",
+          "A segunda, com 0,36",
+          "A primeira, com 0,32",
+          "Empatam com 1,2",
+          "O produto 0,36 supera 0,32 apesar do primeiro token menos provável."
+        ],
+        [
+          "Porque guardar um estado do decoder por hipótese no beam search?",
+          "Cada prefixo induz um estado próprio",
+          "Todas as hipóteses têm a mesma probabilidade",
+          "O estado depende apenas da largura do beam",
+          "Partilhar o estado após divergirem os prefixos mistura históricos."
+        ],
+        [
+          "Que tendência procura compensar a normalização por comprimento no beam search?",
+          "Preferência por sequências curtas",
+          "Preferência por tokens desconhecidos",
+          "Preferência por frases com padding",
+          "Somar log-probabilidades não positivas tende a penalizar hipóteses mais longas."
+        ],
+        [
+          "Se o candidato contém «sol» 4 vezes e a única referência contém «sol» 2 vezes, quantos acertos desse unigrama aceita BLEU?",
+          "2",
+          "4",
+          "1",
+          "A contagem é limitada pela frequência máxima nas referências."
+        ],
+        [
+          "Qual a precisão de bigramas de «o gato em casa» face a «o gato está em casa»?",
+          "2/3",
+          "3/4",
+          "1/2",
+          "Coincidem «o gato» e «em casa» entre três bigramas candidatos."
+        ],
+        [
+          "Com BP=1, p₁=1 e p₂=0,25, quanto vale BLEU-2 na escala de 0 a 1?",
+          "0,5",
+          "0,625",
+          "0,25",
+          "A média geométrica é √(1×0,25)."
+        ],
+        [
+          "Como se calcula o BLEU de corpus?",
+          "Agregando contagens e comprimentos antes de calcular o índice",
+          "Fazendo a média simples do BLEU por frase",
+          "Escolhendo a melhor frase de cada batch",
+          "As precisões usam os totais de n-gramas do corpus."
+        ],
+        [
+          "Quantos parâmetros tem uma GRU PyTorch de uma camada e uma direção com entrada 4, estado 2 e dois biases por gate?",
+          "48",
+          "42",
+          "16",
+          "As três gates totalizam 3×(2×4+2²+2×2)."
+        ],
+        [
+          "Porque agrupar traduções pela frase inglesa antes do split?",
+          "Para evitar a mesma origem em treino e teste",
+          "Para eliminar o uso de EOS",
+          "Para igualar todos os comprimentos",
+          "Uma origem pode ter várias traduções e provocar fuga de informação."
+        ],
+        [
+          "Com 2 hipóteses abertas e 4 tokens possíveis por hipótese, quantas expansões existem antes da poda completa?",
+          "8",
+          "6",
+          "4",
+          "Cada um dos dois prefixos pode receber quatro continuações."
+        ],
+        [
+          "Quanto vale a penalização de brevidade BLEU para candidato de comprimento 7 e referência de comprimento 5?",
+          "1",
+          "5/7",
+          "exp(1−5/7)",
+          "A penalização é unitária quando a candidata atinge ou excede o comprimento de referência."
+        ],
+        [
+          "Como testar se a atenção ajuda especialmente em frases longas?",
+          "Comparar BLEU por intervalos de comprimento nos mesmos dados",
+          "Comparar apenas o tempo por época",
+          "Medir só a perda das frases curtas",
+          "Separar por comprimento torna visível um efeito que o BLEU global pode esconder."
+        ],
+        [
+          "Uma projeção do estado de dimensão 8 para 100 tokens, com bias, tem quantos parâmetros?",
+          "900",
+          "800",
+          "108",
+          "Há 800 pesos e um bias por token."
+        ],
+        [
+          "Porque uma tradução válida pode ter BLEU baixo?",
+          "Usa paráfrases com poucos n-gramas em comum",
+          "Toda a tradução mais longa recebe penalização de brevidade",
+          "A métrica exclui palavras presentes na referência",
+          "A sobreposição lexical pode ser baixa apesar de o significado se manter."
         ]
       ]
     },
     {
-      "name": "Transformers e self-attention",
+      "name": "MiniGPT",
       "source": "P6_MiniGPT; Cérebro/Cadeiras/APR/03",
       "questions": [
         [
@@ -379,18 +787,12 @@
           "São sempre a mesma matriz e função",
           "A de padding seleciona apenas os alvos de SFT",
           "As duas máscaras restringem posições por motivos diferentes."
-        ]
-      ]
-    },
-    {
-      "name": "GPT e pré-treino",
-      "source": "P6_MiniGPT; Cérebro/Cadeiras/APR/03",
-      "questions": [
+        ],
         [
           "Que arquitetura caracteriza o mini-GPT apresentado?",
           "Decoder-only autoregressivo",
           "Encoder-only bidirecional sem máscara",
-          "Um perceptron de camada única",
+          "Encoder–decoder com atenção cruzada",
           "O modelo prevê o próximo token a partir do prefixo com atenção causal."
         ],
         [
@@ -455,13 +857,7 @@
           "Sim, por definição de perplexidade",
           "Sim, se houver weight tying",
           "A adequação a instruções precisa de avaliação própria e, muitas vezes, treino adicional."
-        ]
-      ]
-    },
-    {
-      "name": "Geração, SFT e LoRA",
-      "source": "P6_MiniGPT; Cérebro/Cadeiras/APR/03",
-      "questions": [
+        ],
         [
           "Na geração autoregressiva, que logits são usados para escolher o próximo token?",
           "Os logits da última posição do prefixo",
@@ -531,11 +927,151 @@
           "d_in×d_out×r",
           "r² apenas",
           "A tem r×d_in elementos e B tem d_out×r; somam r(d_in+d_out)."
+        ],
+        [
+          "Com B=2, h=4 e T=8, quantos scores contém o tensor completo de atenção antes da máscara?",
+          "512",
+          "256",
+          "64",
+          "A forma é (2,4,8,8), pelo que há 512 entradas."
+        ],
+        [
+          "Numa sequência de 5 tokens sem padding, quantas ligações permite a máscara causal incluindo a diagonal por head?",
+          "15",
+          "10",
+          "25",
+          "As cinco linhas permitem 1+2+3+4+5 posições."
+        ],
+        [
+          "Se os scores da segunda posição são [0, ln 3, 5], que pesos resultam após máscara causal?",
+          "[0,25; 0,75; 0]",
+          "[0,5; 0,5; 0]",
+          "[0; 1; 0]",
+          "O último score é mascarado. Os restantes exponenciais valem 1 e 3."
+        ],
+        [
+          "Qual operação em PyTorch calcula QKᵀ preservando os eixos de batch e heads?",
+          "Q @ K.transpose(-2,-1)",
+          "Q @ K.transpose(0,1)",
+          "Q * K",
+          "Só se trocam os dois últimos eixos para cruzar as posições."
+        ],
+        [
+          "Num GPT com B=3, T=12 e vocabulário de 500 tokens, que forma têm os logits?",
+          "(3,12,500)",
+          "(3,500,12)",
+          "(3,12,12)",
+          "Cada posição produz um score para cada token do vocabulário."
+        ],
+        [
+          "Quanto aumenta o número de scores por head ao duplicar T na atenção densa?",
+          "Quadruplica",
+          "Duplica",
+          "Fica igual",
+          "A matriz de scores tem T² elementos."
+        ],
+        [
+          "Quantos parâmetros treináveis de posição usa uma tabela aprendida com T=64 e d=32?",
+          "2 048",
+          "96",
+          "0",
+          "Há 64 vetores de 32 elementos. A alternativa sinusoidal fixa dispensa a tabela treinável."
+        ],
+        [
+          "Em pos=0, que valores têm os canais seno e cosseno da codificação sinusoidal, respetivamente?",
+          "0 e 1",
+          "1 e 0",
+          "0 e 0",
+          "O argumento é zero para todas as frequências."
+        ],
+        [
+          "Para d=16, quantos parâmetros tem um bloco do P6 com fórmula 12d²+10d?",
+          "3 232",
+          "3 072",
+          "3 392",
+          "12×256+160=3 232."
+        ],
+        [
+          "Qual a entrada esperada pela cross-entropy do PyTorch para prever ids de tokens?",
+          "Logits sem softmax prévia",
+          "Probabilidades após duas softmax",
+          "Índices escolhidos por argmax",
+          "A função já calcula a normalização logarítmica internamente."
+        ],
+        [
+          "Com probabilidades ordenadas [0,45; 0,30; 0,15; 0,10] e top-p de 0,8, quantos tokens ficam?",
+          "3",
+          "2",
+          "4",
+          "Os primeiros dois somam 0,75 e o terceiro leva a massa a 0,90."
+        ],
+        [
+          "Após top-k com k=2 sobre [0,6; 0,3; 0,1], qual a nova probabilidade do primeiro token?",
+          "2/3",
+          "0,6",
+          "0,9",
+          "Renormaliza-se a massa retida e obtém-se 0,6/0,9."
+        ],
+        [
+          "Em SFT, as perdas são [4,2,1,7] e a máscara de alvos é [0,1,1,0]. Qual a média mascarada?",
+          "1,5",
+          "0,75",
+          "3,5",
+          "Só contam 2 e 1, divididos pelos dois alvos válidos."
+        ],
+        [
+          "Em LoRA, se B começa a zero e A é aleatória, quanto vale a atualização inicial de W?",
+          "Zero",
+          "α/r",
+          "A própria matriz A",
+          "O produto BA anula-se, preservando a função inicial."
+        ],
+        [
+          "Ao adaptar Q e V de dimensão 128×128 com LoRA de rank 4, quantos parâmetros adicionais há no total, excluindo embeddings?",
+          "2 048",
+          "1 024",
+          "32 768",
+          "Cada adaptação usa 4×(128+128)=1 024 parâmetros."
+        ],
+        [
+          "Com contexto máximo de 128 tokens e prefixo de 150, que parte recebe o modelo na geração do P6?",
+          "Os últimos 128 tokens",
+          "Os primeiros 128 tokens",
+          "Só os 22 tokens excedentes",
+          "A janela móvel preserva o contexto mais recente."
+        ],
+        [
+          "Porque se mantém o prompt visível em SFT mesmo com peso zero na sua loss?",
+          "Para condicionar a previsão dos tokens da resposta",
+          "Para impedir atenção entre tokens da resposta",
+          "Para prever apenas o início do prompt",
+          "A máscara da perda escolhe alvos e mantém a instrução como contexto."
+        ],
+        [
+          "Qual é a saída da concatenação de 4 heads com dimensão 16 antes da projeção final, por token?",
+          "64 componentes",
+          "16 componentes",
+          "4 componentes",
+          "A concatenação junta os quatro vetores sem calcular a média."
+        ],
+        [
+          "Ao retirar posições explícitas do mini-GPT, porque pode persistir alguma informação de ordem?",
+          "Cada posição causal tem acesso a um prefixo diferente",
+          "A LayerNorm atribui um índice a cada token",
+          "A tabela de tokens depende da posição absoluta",
+          "A máscara causal distingue as posições pelo conjunto de tokens acessíveis."
+        ],
+        [
+          "Se a loss média diminui em ln 2 com a mesma tokenização, como muda a perplexidade?",
+          "Fica reduzida a metade",
+          "Diminui duas unidades",
+          "Fica reduzida a um quarto",
+          "exp(L−ln 2)=exp(L)/2."
         ]
       ]
     },
     {
-      "name": "MDP, Q-learning e SARSA",
+      "name": "RL",
       "source": "P7_RL; Cérebro/Cadeiras/APR/04",
       "questions": [
         [
@@ -621,13 +1157,7 @@
           "Uma rede neuronal com target network",
           "Um corpus de texto tokenizado",
           "Value iteration usa as dinâmicas conhecidas; Q-learning aprende a partir de transições observadas."
-        ]
-      ]
-    },
-    {
-      "name": "DQN e métodos de política",
-      "source": "P7_RL; Cérebro/Cadeiras/APR/04",
-      "questions": [
+        ],
         [
           "O que aproxima a rede de um DQN?",
           "Valores Q(s,a) para ações possíveis",
@@ -694,21 +1224,15 @@
         [
           "Que componentes combina actor–critic?",
           "Uma política actor e uma estimativa de valor critic",
-          "Dois classificadores CNN sem recompensa",
-          "Uma tabela BPE e uma tabela GloVe",
+          "Duas redes de valor sem política explícita",
+          "Uma política fixa e um buffer de transições",
           "O actor escolhe ações; o critic fornece uma avaliação que pode ajudar a estimar vantagens."
-        ]
-      ]
-    },
-    {
-      "name": "GRPO e DPO para LLMs",
-      "source": "P7_RL; Cérebro/Cadeiras/APR/04",
-      "questions": [
+        ],
         [
           "No RL para LLM, o que corresponde a uma ação num passo de geração?",
           "Escolher o próximo token",
-          "Escolher a matriz de confusão",
-          "Alterar a frequência de amostragem do ECG",
+          "Selecionar o prompt de entrada",
+          "Escolher a recompensa final da sequência",
           "O estado inclui prompt e prefixo gerado; a ação é o próximo token."
         ],
         [
@@ -773,6 +1297,132 @@
           "Todos os tokens do prompt e padding, mas nenhuma resposta",
           "Apenas o primeiro token do vocabulário",
           "A máscara da loss seleciona os tokens efetivos da resposta gerada."
+        ],
+        [
+          "No TextWorld com 7 salas não terminais, chave binária e 5 comandos, quantas entradas tem a tabela Q para esses estados?",
+          "70",
+          "35",
+          "14",
+          "Há 7×2 estados e cinco ações por estado."
+        ],
+        [
+          "Com seis custos de −0,01 e recompensa final +1, qual o retorno sem desconto?",
+          "0,94",
+          "0,93",
+          "1,06",
+          "Só os seis passos anteriores ao objetivo incorrem no custo."
+        ],
+        [
+          "Se γ=0, que retorno orienta a decisão atual?",
+          "A recompensa imediata",
+          "A soma de todas as recompensas",
+          "O valor máximo do próximo estado",
+          "Os termos futuros ficam multiplicados por potências positivas de zero."
+        ],
+        [
+          "Com r=2, γ=0,5 e Q seguinte [4,6], qual é o alvo não terminal de Q-learning?",
+          "5",
+          "4",
+          "8",
+          "O alvo vale 2+0,5×6."
+        ],
+        [
+          "Com Q atual 4, alvo 1 e α=0,2, quanto vale Q após a atualização?",
+          "3,4",
+          "4,6",
+          "0,6",
+          "O erro TD é −3, logo a correção é −0,6."
+        ],
+        [
+          "Se SARSA escolheu uma ação com Q=2 apesar do máximo 8, com r=1 e γ=0,5, que alvo usa?",
+          "2",
+          "5",
+          "1",
+          "Usa o valor da ação escolhida e obtém 1+0,5×2."
+        ],
+        [
+          "Com Q inicial zero e atualizações online, por que o primeiro passo de um percurso de duas ações com recompensa apenas no fim pode manter Q=0 após o primeiro episódio?",
+          "O estado seguinte ainda valia zero quando se atualizou o primeiro passo",
+          "O desconto elimina sempre recompensas finais",
+          "A taxa de aprendizagem tem de ser 1",
+          "A atualização inicial precede a aprendizagem da recompensa no segundo passo."
+        ],
+        [
+          "Em DQN, as saídas são [[2,5],[4,1]] e as ações executadas têm índices [1,0]. Que valores seleciona gather por linha?",
+          "[5,4]",
+          "[2,1]",
+          "[5,1]",
+          "Recolhe-se em cada linha a coluna da ação tomada."
+        ],
+        [
+          "Com previsões [1,3] e alvos DQN [2,1], qual é o erro quadrático médio?",
+          "2,5",
+          "5",
+          "1,5",
+          "Os erros ao quadrado são 1 e 4, cuja média é 2,5."
+        ],
+        [
+          "No Double DQN, a rede online prevê [5,3] e a target [2,7] no estado seguinte. Que valor entra no bootstrap?",
+          "2",
+          "7",
+          "5",
+          "A online escolhe o índice zero e a target avalia esse índice em 2."
+        ],
+        [
+          "Para uma ação com probabilidade 0,5, retorno 2 e baseline 1, qual é a contribuição para a loss REINFORCE?",
+          "ln 2",
+          "−ln 2",
+          "2 ln 2",
+          "A vantagem é 1 e −ln(0,5)=ln 2."
+        ],
+        [
+          "Com vantagem −1, rácio 0,6 e ε=0,2, qual é o objetivo PPO clipped antes de KL?",
+          "−0,8",
+          "−0,6",
+          "−1,2",
+          "O mínimo entre −0,6 e −0,8 é −0,8. A vantagem negativa troca o lado limitado."
+        ],
+        [
+          "Se a probabilidade atual é 0,3 e a antiga 0,2, qual é o rácio de política?",
+          "1,5",
+          "0,1",
+          "2/3",
+          "A exponencial da diferença de log-probabilidades equivale a 0,3/0,2."
+        ],
+        [
+          "No estimador KL por token do P7, se log π_ref e log π coincidem, quanto vale exp(d)−d−1?",
+          "0",
+          "1",
+          "−1",
+          "A diferença d é zero e exp(0)=1."
+        ],
+        [
+          "Na loss DPO, se a política atual coincide com a referência para ambas as respostas, que perda resulta por par?",
+          "ln 2",
+          "0",
+          "2 ln 2",
+          "A diferença relativa é zero, logo a sigmoide vale 0,5 e a perda é −ln(0,5)."
+        ],
+        [
+          "No GRPO do P7, que desvio usar para normalizar recompensas [0,1] antes do estabilizador?",
+          "0,5",
+          "0,707",
+          "0,25",
+          "O desvio populacional divide a soma dos desvios quadráticos por dois antes da raiz."
+        ],
+        [
+          "Se o mini-GPT serve de encoder congelado das salas, que componente pode aprender a escolher comandos?",
+          "A cabeça de política sobre as representações",
+          "Os pesos congelados de atenção",
+          "A máscara causal fixa",
+          "Os vetores do encoder alimentam uma política treinável sem alterar o encoder."
+        ],
+        [
+          "Com vantagens GRPO nulas em todo o grupo, que termo ainda pode alterar o modelo quando β é positivo?",
+          "A penalização KL face à referência",
+          "O produto da vantagem pelo rácio",
+          "A média das vantagens normalizadas",
+          "A parcela de política anula-se, mas o afastamento da referência pode produzir gradiente."
         ]
       ]
     }

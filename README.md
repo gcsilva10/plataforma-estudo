@@ -42,7 +42,7 @@ Seleciona uma cadeira na Biblioteca e importa um ficheiro JSON neste formato:
 
 ## Banco APR
 
-O banco ativo de APR está em [data/apr-bank.json](data/apr-bank.json): **102 perguntas em 10 temas**, apenas sobre a segunda frequência (semanas 6 a 9). Cada tema tem pelo menos 10 perguntas. As 81 perguntas anteriormente criadas sobre as semanas 1 a 5 estão arquivadas em [data/apr-part-a-bank.json](data/apr-part-a-bank.json) e não são importadas para a aplicação. Para verificar o banco ativo e importá-lo sem criar duplicados:
+O banco ativo de APR está em [data/apr-bank.json](data/apr-bank.json): **200 perguntas em 4 temas**, apenas sobre a segunda frequência (semanas 6 a 9). Embeddings, Seq2Seq, MiniGPT e RL têm 50 perguntas cada. As 81 perguntas anteriormente criadas sobre as semanas 1 a 5 estão arquivadas em [data/apr-part-a-bank.json](data/apr-part-a-bank.json) e não são importadas para a aplicação. Para verificar o banco ativo e importá-lo sem criar duplicados:
 
 ```bash
 npm run seed:apr -- --check
